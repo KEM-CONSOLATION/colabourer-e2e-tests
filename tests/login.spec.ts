@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 function requireEnv(name: string): string {
   const value = process.env[name];
@@ -13,6 +13,18 @@ function requireEnv(name: string): string {
 const VALID_EMAIL = () => requireEnv("TEST_USER_EMAIL");
 const INVALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD_INVALID");
 const VALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD");
+
+async function loginAsValidUser(page: Page) {
+  await page.getByRole("textbox", { name: "Email" }).fill(VALID_EMAIL());
+  await page
+    .getByRole("textbox", { name: "Password" })
+    .fill(VALID_PASSWORD());
+  await page.getByRole("button", { name: "Sign In" }).click();
+  // The login request and the redirect to /admin can take longer than the
+  // default 5s assertion timeout, so wait for the redirect explicitly.
+  await expect(page).toHaveURL(/\/admin/, { timeout: 20_000 });
+  await expect(page.getByText("Sign Out")).toBeVisible();
+}
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/login");
@@ -31,26 +43,15 @@ test.describe("Login", () => {
   });
 
   test("login with valid credentials", async ({ page }) => {
-    await page.getByRole("textbox", { name: "Email" }).fill(VALID_EMAIL());
-    await page
-      .getByRole("textbox", { name: "Password" })
-      .fill(VALID_PASSWORD());
-    await page.getByRole("button", { name: "Sign In" }).click();
-    await expect(page.getByText("Sign Out")).toBeVisible();
-    await expect(page).toHaveURL(/\/admin/);
+    await loginAsValidUser(page);
   });
 
   test("Logout redirects to login", async ({ page }) => {
-    await page.getByRole("textbox", { name: "Email" }).fill(VALID_EMAIL());
-    await page
-      .getByRole("textbox", { name: "Password" })
-      .fill(VALID_PASSWORD());
-    await page.getByRole("button", { name: "Sign In" }).click();
-    await expect(page.getByText("Sign Out")).toBeVisible();
+    await loginAsValidUser(page);
 
     await page.getByRole("button", { name: "Sign out" }).click();
-    const dialog = await page.getByRole("dialog", { name: "Sign out?" });
-    const signOut = await dialog.getByRole("button", { name: "Sign out" });
+    const dialog = page.getByRole("dialog", { name: "Sign out?" });
+    const signOut = dialog.getByRole("button", { name: "Sign out" });
     await signOut.click();
 
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();

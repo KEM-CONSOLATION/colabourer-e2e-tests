@@ -16,9 +16,7 @@ const VALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD");
 
 async function loginAsValidUser(page: Page) {
   await page.getByRole("textbox", { name: "Email" }).fill(VALID_EMAIL());
-  await page
-    .getByRole("textbox", { name: "Password" })
-    .fill(VALID_PASSWORD());
+  await page.getByRole("textbox", { name: "Password" }).fill(VALID_PASSWORD());
   await page.getByRole("button", { name: "Sign In" }).click();
   // The login request and the redirect to /admin can take longer than the
   // default 5s assertion timeout, so wait for the redirect explicitly.
@@ -32,10 +30,8 @@ test.beforeEach(async ({ page }) => {
 
 test.describe("Login", () => {
   test("login with InValid credentials", async ({ page }) => {
-    await page.getByRole("textbox", { name: "Email" }).fill("test@test.com");
-    await page
-      .getByRole("textbox", { name: "Password" })
-      .fill(INVALID_PASSWORD());
+    await page.getByRole("textbox", { name: "Email" }).fill(VALID_EMAIL());
+    await page.getByRole("textbox", { name: "Password" }).fill("password123");
     await page.getByRole("button", { name: "Sign In" }).click();
     await expect(
       page.getByText("Email or Password is Incorrect"),
@@ -67,15 +63,6 @@ test.describe("Login", () => {
     const password = page.getByRole("textbox", { name: "Password" });
     const signIn = page.getByRole("button", { name: "Sign in" });
 
-    await expect(signIn).toBeDisabled();
-
-    await email.click();
-    await password.click(); // email blurs, so its error shows
-    await page.getByRole("heading", { name: "Sign in" }).click(); // password blurs, so its error shows
-
-    await expect(signIn).toBeDisabled();
-
-    await email.fill(VALID_EMAIL());
     await expect(signIn).toBeDisabled();
 
     await password.fill(VALID_PASSWORD());

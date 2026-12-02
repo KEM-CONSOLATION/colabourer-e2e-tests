@@ -16,26 +16,29 @@ test.describe("Signup", () => {
     const email = page.getByRole("textbox", { name: "Email" });
     const phoneNumber = page.getByRole("textbox", { name: "Phone" });
     const password = page.getByRole("textbox", { name: "Password" });
-    const signIn = page.getByRole("button", { name: "Create Church Desk" });
+    const createBtn = page.getByRole("button", { name: "Create Church Desk" });
 
-    if (
-      !churchName ||
-      !churchCity ||
-      !churchDenomination ||
-      !yourName ||
-      !email ||
-      !phoneNumber ||
-      !password
-    ) {
-      expect(signIn).toBeDisabled();
-    }
+    await expect(
+      page.getByRole("heading", { name: "Create your church desk" }),
+    ).toBeVisible();
+    await expect(createBtn).toBeDisabled(); 
+
+    await churchName.fill("Test Church");
+    await churchCity.fill("Calabar");
+    await yourName.fill("Test Pastor");
+    await email.fill("pastor@example.com");
+    await phoneNumber.fill("08012345678");
+    await expect(createBtn).toBeDisabled();
   });
 
   test("links between Sign in and Open an account work", async ({ page }) => {
     await page.goto("/login");
-    await page.getByRole('link', { name: 'Open an account' }).click();
+    await page.getByRole("link", { name: "Open an account" }).click();
     await expect(
       page.getByRole("heading", { name: "Create your church desk" }),
     ).toBeVisible();
+
+    await page.getByRole("link", { name: "Sign in" }).click();
+    await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
   });
 });

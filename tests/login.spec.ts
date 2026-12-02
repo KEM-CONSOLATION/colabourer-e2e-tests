@@ -11,7 +11,7 @@ function requireEnv(name: string): string {
 }
 
 const VALID_EMAIL = () => requireEnv("TEST_USER_EMAIL");
-const INVALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD_INVALID");
+// const INVALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD_INVALID");
 const VALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD");
 
 async function loginAsValidUser(page: Page) {
@@ -40,6 +40,15 @@ test.describe("Login", () => {
 
   test("login with valid credentials", async ({ page }) => {
     await loginAsValidUser(page);
+  });
+
+  test("Wrong password shows error", async ({ page }) => {
+    await page.getByRole("textbox", { name: "Email" }).fill("test@test.com");
+    await page.getByRole("textbox", { name: "Password" }).fill("password123");
+    await page.getByRole("button", { name: "Sign In" }).click();
+    await expect(
+      page.getByText("Email or Password is Incorrect"),
+    ).toBeVisible();
   });
 
   test("Logout redirects to login", async ({ page }) => {

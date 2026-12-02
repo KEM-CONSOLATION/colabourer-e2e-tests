@@ -67,7 +67,9 @@ test.describe("Login", () => {
     const signOut = dialog.getByRole("button", { name: "Sign out" });
     await signOut.click();
 
-    await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Sign in", exact: true }),
+    ).toBeVisible();
 
     await page.goBack();
     await expect(
@@ -75,7 +77,9 @@ test.describe("Login", () => {
     ).toBeVisible();
 
     await page.goto("/admin");
-    await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Sign in", exact: true }),
+    ).toBeVisible();
   });
 
   test("Empty fields disable button", async ({ page }) => {

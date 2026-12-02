@@ -66,6 +66,9 @@ test.describe("Login", () => {
     await expect(signIn).toBeDisabled();
 
     await password.fill(VALID_PASSWORD());
+    await expect(signIn).toBeDisabled(); // email is still empty
+
+    await email.fill(VALID_EMAIL());
     await expect(signIn).toBeEnabled();
   });
 

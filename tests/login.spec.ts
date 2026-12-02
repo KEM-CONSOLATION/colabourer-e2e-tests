@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { LoginPage } from "../page-objects/LoginPage";
 
 function requireEnv(name: string): string {

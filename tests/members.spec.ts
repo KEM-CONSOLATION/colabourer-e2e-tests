@@ -113,4 +113,33 @@ test.describe("Members", () => {
       ),
     ).toBeVisible();
   });
+
+  test("Can message is checked by default", async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
+
+    const skipTour = page.getByRole("button", { name: "Skip" });
+    await skipTour.click();
+
+    await page.getByRole("button", { name: "People", exact: true }).click();
+    await page
+      .getByRole("region", { name: "People" })
+      .getByRole("link", { name: "Members", exact: true })
+      .click();
+
+    const addMemberButton = page.getByRole("button", {
+      name: "Add member",
+      exact: true,
+    });
+    await expect(addMemberButton).toBeVisible();
+    await addMemberButton.click();
+
+    const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
+    await expect(addMemberDialog).toBeVisible();
+
+    await expect(addMemberDialog.getByRole('checkbox', { name: 'They agreed to messages' })).toBeChecked();
+  })
+
+
+
 });

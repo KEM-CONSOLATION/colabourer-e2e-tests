@@ -88,4 +88,27 @@ test.describe("Login", () => {
     await expect(page).toHaveURL(/\/login/);
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
   });
+
+  test("Forgot password link opens the reset form", async ({ page }) => {
+    await page.getByRole("link", { name: "Forgot password" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Forgot password", exact: true }),
+    ).toBeVisible();
+  });
+
+  test("Stay on sign out keeps the dashboard", async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
+    await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
+    await expect(page).toHaveURL(/\/admin/);
+
+    await expect(page.getByText("Sign Out")).toBeVisible();
+    await page.getByRole("button", { name: "Sign out" }).click();
+
+    const dialog = page.getByRole("dialog", { name: "Sign out?" });
+    const stayOnDashboard = dialog.getByRole("button", { name: "Stay" });
+    await stayOnDashboard.click();
+
+    await expect(page).toHaveURL(/\/admin/, { timeout: 20_000 });
+  });
 });

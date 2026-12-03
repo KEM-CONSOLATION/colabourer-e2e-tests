@@ -1,13 +1,12 @@
 import { Page, Locator } from '@playwright/test';
-
-export class LoginPage {
-  readonly page: Page;
+import { HelperBase } from './HelperBase';
+export class LoginPage extends HelperBase {
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly signInButton: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.emailInput = page.getByLabel('Email');
     this.passwordInput = page.getByRole("textbox", { name: "Password" });
     this.signInButton = page.getByRole('button', { name: 'Sign in' });

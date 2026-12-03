@@ -1,10 +1,10 @@
 import { Page, Locator } from "@playwright/test";
-export class MembersPage {
-  readonly page: Page;
+import { HelperBase } from './HelperBase';
+export class MembersPage extends HelperBase {
   readonly membersTable: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.membersTable = page.getByRole("table", { name: "Members" });
   }
 

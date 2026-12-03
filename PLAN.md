@@ -4,14 +4,14 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 1:17 PM WAT**, at commit `ab31830` (pushed to `origin/main`). The chromium suite passed 15 of 15 with 1 worker.
+Checked against the repo on **3 Dec 2026, 1:47 PM WAT**, at commit `c79a240` (pushed to `origin/main`). The two new tests (Denomination and Soul Tracker) passed locally with 1 worker. Their commits are pushed. I can't see the CI run from here, so the CI item stays unticked.
 
 | Result | Count |
 |---|---|
-| Done | 22 |
+| Done | 24 |
 | Partly done | 0 |
 | Skipped | 2 |
-| Not started | 21 |
+| Not started | 19 |
 
 **Known issue: the suite is flaky when run in parallel.** In this check, the chromium run passed 14 of 14 with 1 worker (the setting CI uses) and 12 of 14 with the default workers. The two failures were `test("Forgot password link opens the reset form")` and `test("Stay on sign out keeps the dashboard")`. An earlier check at `7651fbc` failed 6 tests in parallel and 1 test with 1 worker. Every failure was a login or navigation problem, not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and page-load races. The `storageState` item in Week 3 is the proper fix.
 
@@ -128,8 +128,9 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
   *The test asserts the heading, the `/forgot-password` URL and the Email field. It never submits.*
 - [x] **Open the Stay / Sign out confirm, click Stay, and you are still on `/admin`.**
   `tests/login.spec.ts` · `test.describe("Login")` · `test("Stay on sign out keeps the dashboard")` · Day 13
-- [ ] **On `/signup`, open Denomination and assert an option is there. Do not submit.**
+- [x] **On `/signup`, open Denomination and assert an option is there. Do not submit.**
   `tests/signup.spec.ts` · `test.describe("Signup")` · `test("Denomination dropdown shows an option")` · Day 13
+  *The test clicks Denomination and asserts the Catholic option. It never submits.*
 - [x] **Add `page-objects/PageManager.ts` (`export class PageManager`) and `page-objects/HelperBase.ts` (`export class HelperBase`), move credentials into `.env`, and add `.env.example`.**
   *`HelperBase` is done, and `LoginPage` and `MembersPage` extend it. `PageManager` is done and used in `test("Wrong password shows error")`. `.env` and `.env.example` are done.*
 - [ ] **Clean up locators with `getByRole`, `getByLabel` and `getByTestId`, and use a parent/child chain and a filter on Members.**
@@ -137,8 +138,9 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **On `/admin`, use one generic check (such as the URL) and one locator check (`toBeVisible`). Add one `expect.soft`.**
   `tests/dashboard.spec.ts` · `test.describe("Dashboard")` · `test("Dashboard URL and heading are visible")` · Day 14
   *The test asserts the URL, the church desk text and the church heading, and has one `expect.soft` on Sign Out. It passes with 1 worker.*
-- [ ] **On `/admin/follow-up`, do not use `page.waitForTimeout`. Let `expect` wait for the heading. If you need a longer wait, set a timeout on that `expect` only.**
+- [x] **On `/admin/follow-up`, do not use `page.waitForTimeout`. Let `expect` wait for the heading. If you need a longer wait, set a timeout on that `expect` only.**
   `tests/follow-up.spec.ts` · `test.describe("Follow-up")` · `test("Soul Tracker heading appears without a hard wait")` · Day 14
+  *The test clicks Soul Tracker, asserts the `/admin/follow-up` URL and the Soul Tracker heading. It has no hard wait.*
 
 ---
 

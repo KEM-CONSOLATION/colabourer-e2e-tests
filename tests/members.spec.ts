@@ -103,10 +103,14 @@ test.describe("Members", () => {
     const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
     await expect(addMemberDialog).toBeVisible();
 
-    await addMemberDialog.click();
-
-    await expect(page.getByText("First name is required")).toBeVisible();
-    await expect(page.getByText("Last name is required")).toBeVisible();
-    await expect(page.getByText("Phone number is required")).toBeVisible();
+    await addMemberDialog
+      .getByRole("textbox", { name: "Phone" })
+      .fill("222474772828");
+    await expect(
+      page.getByText(
+        "Enter a valid Nigerian mobile (e.g. 0803 123 4567 or +234 803 123 4567)",
+        { exact: true },
+      ),
+    ).toBeVisible();
   });
 });

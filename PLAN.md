@@ -4,7 +4,7 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 8:54 AM WAT**, at commit `f15952d` (pushed to `origin/main`). The chromium suite passed 10 of 10 locally.
+Checked against the repo on **3 Dec 2026, 9:10 AM WAT**, at commit `3779932` (pushed to `origin/main`). The chromium suite passed 11 of 11 locally.
 
 | Result | Count |
 |---|---|
@@ -112,9 +112,10 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Members table shows a header or row")` · Days 10 to 11
 - [x] **Add member with an empty first name, last name or phone stays disabled or shows an error. Do not click save.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Empty add member fields keep save disabled")` · Days 10 to 11
-  *The test asserts the three "required" messages. It does not assert that Save member is disabled, despite the test name.*
+  *The test asserts the three "required" messages and that Save member is disabled. It never clicks save.*
 - [ ] **An invalid phone shows the Nigerian mobile error. Do not submit.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Invalid phone shows Nigerian mobile error")` · Day 12
+  *Not done: the test exists and passes, but it copies the empty-fields checks. It never enters an invalid phone or asserts the Nigerian mobile error.*
 - [ ] **A phone already in the test church shows the duplicate message and creates nothing.** If you are not sure it will reject, use `page.route()` or a staging Supabase project.
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Duplicate phone shows already-used message")` · Day 12
 - [ ] **On Add member, *Can message* is checked by default. Do not save.** If you find a radio, assert it the same way and do not save.

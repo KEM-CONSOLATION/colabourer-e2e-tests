@@ -4,7 +4,7 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 1:15 PM WAT**, at commit `4953717` (pushed to `origin/main`), plus the uncommitted `tests/dashboard.spec.ts`.
+Checked against the repo on **3 Dec 2026, 1:17 PM WAT**, at commit `ab31830` (pushed to `origin/main`). The chromium suite passed 15 of 15 with 1 worker.
 
 | Result | Count |
 |---|---|
@@ -136,7 +136,7 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Members row can be found with a parent and filter")` · Day 14
 - [x] **On `/admin`, use one generic check (such as the URL) and one locator check (`toBeVisible`). Add one `expect.soft`.**
   `tests/dashboard.spec.ts` · `test.describe("Dashboard")` · `test("Dashboard URL and heading are visible")` · Day 14
-  *The test asserts the URL, the church desk text and the church heading, and has one `expect.soft` on Sign Out. It passed 3 of 3 locally. The file is not committed yet.*
+  *The test asserts the URL, the church desk text and the church heading, and has one `expect.soft` on Sign Out. It passes with 1 worker.*
 - [ ] **On `/admin/follow-up`, do not use `page.waitForTimeout`. Let `expect` wait for the heading. If you need a longer wait, set a timeout on that `expect` only.**
   `tests/follow-up.spec.ts` · `test.describe("Follow-up")` · `test("Soul Tracker heading appears without a hard wait")` · Day 14
 

@@ -4,14 +4,14 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 9:53 AM WAT**, at commit `010f7dc` (pushed to `origin/main`). The chromium suite passed 11 of 11 locally.
+Checked against the repo on **3 Dec 2026, 11:21 AM WAT**, at commit `f4def75` (pushed to `origin/main`). The chromium suite passed 14 of 14 locally.
 
 | Result | Count |
 |---|---|
-| Done | 17 |
-| Partly done | 1 |
+| Done | 19 |
+| Partly done | 2 |
 | Skipped | 1 |
-| Not started | 26 |
+| Not started | 23 |
 
 Week 1 is complete. Week 2 is partly complete. Week 3 has just started.
 
@@ -118,11 +118,13 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
   *The test fills an invalid phone and asserts the Nigerian mobile error text. It never submits.*
 - [ ] **A phone already in the test church shows the duplicate message and creates nothing.** If you are not sure it will reject, use `page.route()` or a staging Supabase project.
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Duplicate phone shows already-used message")` · Day 12
-- [ ] **On Add member, *Can message* is checked by default. Do not save.** If you find a radio, assert it the same way and do not save.
+- [x] **On Add member, *Can message* is checked by default. Do not save.** If you find a radio, assert it the same way and do not save.
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Can message is checked by default")` · Day 12
-- [ ] **The login link opens `/forgot-password` and the form is visible. Do not submit.**
+  *The test asserts the "They agreed to messages" checkbox is checked. It never saves.*
+- [~] **The login link opens `/forgot-password` and the form is visible. Do not submit.**
   `tests/login.spec.ts` · `test.describe("Login")` · `test("Forgot password link opens the reset form")` · Day 13
-- [ ] **Open the Stay / Sign out confirm, click Stay, and you are still on `/admin`.**
+  *Partly: the test passes, but it only checks the heading. It does not assert the URL is `/forgot-password`, and it does not check that a form field is visible.*
+- [x] **Open the Stay / Sign out confirm, click Stay, and you are still on `/admin`.**
   `tests/login.spec.ts` · `test.describe("Login")` · `test("Stay on sign out keeps the dashboard")` · Day 13
 - [ ] **On `/signup`, open Denomination and assert an option is there. Do not submit.**
   `tests/signup.spec.ts` · `test.describe("Signup")` · `test("Denomination dropdown shows an option")` · Day 13

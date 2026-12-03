@@ -92,8 +92,10 @@ test.describe("Login", () => {
   test("Forgot password link opens the reset form", async ({ page }) => {
     await page.getByRole("link", { name: "Forgot password" }).click();
     await expect(
-      page.getByRole("heading", { name: "Forgot password", exact: true }),
+      page.getByRole("heading", { name: "Forgot password" }),
     ).toBeVisible();
+    await expect(page).toHaveURL(/\/forgot-password/);
+    await expect(page.getByRole("textbox", { name: "Email" })).toBeVisible();
   });
 
   test("Stay on sign out keeps the dashboard", async ({ page }) => {

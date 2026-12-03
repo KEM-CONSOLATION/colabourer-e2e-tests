@@ -10,8 +10,8 @@ Checked against the repo on **3 Dec 2026, 1:17 PM WAT**, at commit `ab31830` (pu
 |---|---|
 | Done | 22 |
 | Partly done | 0 |
-| Skipped | 1 |
-| Not started | 22 |
+| Skipped | 2 |
+| Not started | 21 |
 
 **Known issue: the suite is flaky when run in parallel.** In this check, the chromium run passed 14 of 14 with 1 worker (the setting CI uses) and 12 of 14 with the default workers. The two failures were `test("Forgot password link opens the reset form")` and `test("Stay on sign out keeps the dashboard")`. An earlier check at `7651fbc` failed 6 tests in parallel and 1 test with 1 worker. Every failure was a login or navigation problem, not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and page-load races. The `storageState` item in Week 3 is the proper fix.
 
@@ -118,8 +118,8 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **An invalid phone shows the Nigerian mobile error. Do not submit.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Invalid phone shows Nigerian mobile error")` · Day 12
   *The test fills an invalid phone and asserts the Nigerian mobile error text. It never submits.*
-- [ ] **A phone already in the test church shows the duplicate message and creates nothing.** If you are not sure it will reject, use `page.route()` or a staging Supabase project.
-  `tests/members.spec.ts` · `test.describe("Members")` · `test("Duplicate phone shows already-used message")` · Day 12
+- [ ] ~~**A phone already in the test church shows the duplicate message and creates nothing.** If you are not sure it will reject, use `page.route()` or a staging Supabase project.~~ *(skipped)*
+  ~~`tests/members.spec.ts` · `test.describe("Members")` · `test("Duplicate phone shows already-used message")` · Day 12~~
 - [x] **On Add member, *Can message* is checked by default. Do not save.** If you find a radio, assert it the same way and do not save.
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Can message is checked by default")` · Day 12
   *The test asserts the "They agreed to messages" checkbox is checked. It never saves.*

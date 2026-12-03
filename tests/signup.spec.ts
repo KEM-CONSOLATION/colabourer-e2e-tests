@@ -18,7 +18,7 @@ test.describe("Signup", () => {
     await expect(
       page.getByRole("heading", { name: "Create your church desk" }),
     ).toBeVisible();
-    await expect(createBtn).toBeDisabled(); 
+    await expect(createBtn).toBeDisabled();
 
     await churchName.fill("Test Church");
     await churchCity.fill("Calabar");
@@ -37,5 +37,23 @@ test.describe("Signup", () => {
 
     await page.getByRole("link", { name: "Sign in" }).click();
     await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+  });
+
+  test("Denomination dropdown shows an option", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByRole("link", { name: "Open an account" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Create your church desk" }),
+    ).toBeVisible();
+
+    const denominationDropdown = page.getByLabel("Denomination");
+    await denominationDropdown.click();
+
+    await expect(
+      denominationDropdown.getByRole("option", {
+        name: "Catholic",
+        exact: true,
+      }),
+    ).toHaveText("Catholic");
   });
 });

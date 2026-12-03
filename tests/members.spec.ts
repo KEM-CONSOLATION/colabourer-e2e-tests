@@ -44,9 +44,43 @@ test.describe("Members", () => {
     ).toBeVisible();
   });
 
-  test("Empty add member fields keep save disabled", async ({
-    page,
-  }) => {
+  test("Empty add member fields keep save disabled", async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
+
+    const skipTour = page.getByRole("button", { name: "Skip" });
+    await skipTour.click();
+
+    await page.getByRole("button", { name: "People", exact: true }).click();
+    await page
+      .getByRole("region", { name: "People" })
+      .getByRole("link", { name: "Members", exact: true })
+      .click();
+
+    const addMemberButton = page.getByRole("button", {
+      name: "Add member",
+      exact: true,
+    });
+    await expect(addMemberButton).toBeVisible();
+    await addMemberButton.click();
+
+    const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
+    await expect(addMemberDialog).toBeVisible();
+
+    await addMemberDialog.getByRole("textbox", { name: "Email" }).click();
+
+    await expect(page.getByText("First name is required")).toBeVisible();
+    await expect(page.getByText("Last name is required")).toBeVisible();
+    await expect(page.getByText("Phone number is required")).toBeVisible();
+
+    const saveMemberButton = page.getByRole("button", {
+      name: "Save member",
+      exact: true,
+    });
+    await expect(saveMemberButton).toBeDisabled();
+  });
+
+  test("Invalid phone shows Nigerian mobile error", async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
 

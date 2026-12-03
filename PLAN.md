@@ -4,14 +4,14 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 7:56 AM WAT**, at commit `aa990a9` (pushed to `origin/main`).
+Checked against the repo on **3 Dec 2026, 8:54 AM WAT**, at commit `f15952d` (pushed to `origin/main`). The chromium suite passed 10 of 10 locally.
 
 | Result | Count |
 |---|---|
-| Done | 15 |
+| Done | 16 |
 | Partly done | 1 |
 | Skipped | 1 |
-| Not started | 28 |
+| Not started | 27 |
 
 Week 1 is complete. Week 2 is partly complete. Week 3 has just started.
 
@@ -110,8 +110,9 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **Add `page-objects/MembersPage.ts`.** Export `class MembersPage` with an `open()` that goes to `/admin/members`. (Days 10 to 11)
 - [x] **Web table: a logged-in pastor opens `/admin/members`, and a header or a row is visible (read-only).**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Members table shows a header or row")` · Days 10 to 11
-- [ ] **Add member with an empty first name, last name or phone stays disabled or shows an error. Do not click save.**
+- [x] **Add member with an empty first name, last name or phone stays disabled or shows an error. Do not click save.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Empty add member fields keep save disabled")` · Days 10 to 11
+  *The test asserts the three "required" messages. It does not assert that Save member is disabled, despite the test name.*
 - [ ] **An invalid phone shows the Nigerian mobile error. Do not submit.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Invalid phone shows Nigerian mobile error")` · Day 12
 - [ ] **A phone already in the test church shows the duplicate message and creates nothing.** If you are not sure it will reject, use `page.route()` or a staging Supabase project.

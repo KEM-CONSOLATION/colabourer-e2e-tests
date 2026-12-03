@@ -5,7 +5,7 @@ export class MembersPage extends HelperBase {
 
   constructor(page: Page) {
     super(page);
-    this.membersTable = page.getByRole("table", { name: "Members" });
+    this.membersTable = page.getByRole("table");
   }
 
   async open() {

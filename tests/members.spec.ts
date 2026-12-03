@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../page-objects/LoginPage";
+import { PageManager } from "../page-objects/PageManager";
 
 function requireEnv(name: string): string {
   const value = process.env[name];
@@ -19,44 +19,31 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("Members", () => {
+  let pm: PageManager;
+
+  test.beforeEach(async ({ page }) => {
+    pm = new PageManager(page);
+    await pm.loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
+    await expect(page).toHaveURL(/\/admin/, { timeout: 20_000 });
+    await pm.membersPage.dismissTourIfShown();
+    await pm.membersPage.open();
+  });
+
   test("Members table shows a header or row", async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
-
-    // const dialog = page.getByText("Tour · 1 of 11Welcome to your");
-    const skipTour = page.getByRole("button", { name: "Skip" });
-    await skipTour.click();
-
-    await page.getByRole("button", { name: "People", exact: true }).click();
-    await page
-      .getByRole("region", { name: "People" })
-      .getByRole("link", { name: "Members", exact: true })
-      .click();
-
     await expect(page).toHaveURL(/\/admin\/members/);
     await expect(
       page.getByRole("heading", { name: "Congregation Everyone on the" }),
     ).toBeVisible();
 
-    const table = page.getByRole("table");
     await expect(
-      table.getByRole("columnheader", { name: "Name", exact: true }),
+      pm.membersPage.membersTable.getByRole("columnheader", {
+        name: "Name",
+        exact: true,
+      }),
     ).toBeVisible();
   });
 
   test("Empty add member fields keep save disabled", async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
-
-    const skipTour = page.getByRole("button", { name: "Skip" });
-    await skipTour.click();
-
-    await page.getByRole("button", { name: "People", exact: true }).click();
-    await page
-      .getByRole("region", { name: "People" })
-      .getByRole("link", { name: "Members", exact: true })
-      .click();
-
     const addMemberButton = page.getByRole("button", {
       name: "Add member",
       exact: true,
@@ -81,18 +68,6 @@ test.describe("Members", () => {
   });
 
   test("Invalid phone shows Nigerian mobile error", async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
-
-    const skipTour = page.getByRole("button", { name: "Skip" });
-    await skipTour.click();
-
-    await page.getByRole("button", { name: "People", exact: true }).click();
-    await page
-      .getByRole("region", { name: "People" })
-      .getByRole("link", { name: "Members", exact: true })
-      .click();
-
     const addMemberButton = page.getByRole("button", {
       name: "Add member",
       exact: true,
@@ -115,18 +90,6 @@ test.describe("Members", () => {
   });
 
   test("Can message is checked by default", async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
-
-    const skipTour = page.getByRole("button", { name: "Skip" });
-    await skipTour.click();
-
-    await page.getByRole("button", { name: "People", exact: true }).click();
-    await page
-      .getByRole("region", { name: "People" })
-      .getByRole("link", { name: "Members", exact: true })
-      .click();
-
     const addMemberButton = page.getByRole("button", {
       name: "Add member",
       exact: true,
@@ -144,32 +107,10 @@ test.describe("Members", () => {
     ).toBeChecked();
   });
 
-  test("Members row can be found with a parent and filter", async ({
-    page,
-  }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
-
-    const skipTour = page.getByRole("button", { name: "Skip" });
-    await skipTour.click();
-
-    await page.getByRole("button", { name: "People", exact: true }).click();
-    await page
-      .getByRole("region", { name: "People" })
-      .getByRole("link", { name: "Members", exact: true })
-      .click();
-
-    await expect(page).toHaveURL(/\/admin\/members/);
-    await expect(
-      page.getByRole("heading", { name: "Congregation Everyone on the" }),
-    ).toBeVisible();
-
-    const table = page.getByRole("table");
-    await expect(
-      table.getByRole("columnheader", { name: "Name", exact: true }),
-    ).toBeVisible();
-
-    const row = page.getByRole("row").filter({ hasText: "QA MB Present" });
+  test("Members row can be found with a parent and filter", async () => {
+    const row = pm.membersPage.membersTable
+      .getByRole("row")
+      .filter({ hasText: "QA MB Present" });
     const phoneCell = row.getByRole("cell", {
       name: "2348000001202",
       exact: true,

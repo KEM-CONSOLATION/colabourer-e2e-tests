@@ -4,14 +4,14 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 1:47 PM WAT**, at commit `c79a240` (pushed to `origin/main`). The two new tests (Denomination and Soul Tracker) passed locally with 1 worker. Their commits are pushed. I can't see the CI run from here, so the CI item stays unticked.
+Checked against the repo on **3 Dec 2026, 2:00 PM WAT**, at commit `0f2ec4f` (pushed to `origin/main`). The new Members filter test passed locally with 1 worker. I can't see the CI run from here, so the CI item stays unticked.
 
 | Result | Count |
 |---|---|
-| Done | 24 |
+| Done | 25 |
 | Partly done | 0 |
 | Skipped | 2 |
-| Not started | 19 |
+| Not started | 18 |
 
 **Known issue: the suite is flaky when run in parallel.** In this check, the chromium run passed 14 of 14 with 1 worker (the setting CI uses) and 12 of 14 with the default workers. The two failures were `test("Forgot password link opens the reset form")` and `test("Stay on sign out keeps the dashboard")`. An earlier check at `7651fbc` failed 6 tests in parallel and 1 test with 1 worker. Every failure was a login or navigation problem, not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and page-load races. The `storageState` item in Week 3 is the proper fix.
 
@@ -133,8 +133,9 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
   *The test clicks Denomination and asserts the Catholic option. It never submits.*
 - [x] **Add `page-objects/PageManager.ts` (`export class PageManager`) and `page-objects/HelperBase.ts` (`export class HelperBase`), move credentials into `.env`, and add `.env.example`.**
   *`HelperBase` is done, and `LoginPage` and `MembersPage` extend it. `PageManager` is done and used in `test("Wrong password shows error")`. `.env` and `.env.example` are done.*
-- [ ] **Clean up locators with `getByRole`, `getByLabel` and `getByTestId`, and use a parent/child chain and a filter on Members.**
+- [x] **Clean up locators with `getByRole`, `getByLabel` and `getByTestId`, and use a parent/child chain and a filter on Members.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Members row can be found with a parent and filter")` · Day 14
+  *The test finds the `QA MB Present` row with `filter`, then checks its phone cell with a child locator. It passes with 1 worker and is pushed in `0f2ec4f`.*
 - [x] **On `/admin`, use one generic check (such as the URL) and one locator check (`toBeVisible`). Add one `expect.soft`.**
   `tests/dashboard.spec.ts` · `test.describe("Dashboard")` · `test("Dashboard URL and heading are visible")` · Day 14
   *The test asserts the URL, the church desk text and the church heading, and has one `expect.soft` on Sign Out. It passes with 1 worker.*

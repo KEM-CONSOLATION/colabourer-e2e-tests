@@ -32,6 +32,8 @@ test.describe("Members", () => {
       .getByRole("region", { name: "People" })
       .getByRole("link", { name: "Members", exact: true })
       .click();
+
+    await expect(page).toHaveURL(/\/admin\/members/);
     await expect(
       page.getByRole("heading", { name: "Congregation Everyone on the" }),
     ).toBeVisible();

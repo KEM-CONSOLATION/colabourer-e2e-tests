@@ -1,0 +1,223 @@
+# Playwright 3-Week Plan
+
+Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e-tests`, covering Course 1 skills, 1 to 2 focused hours a day.
+
+## Status
+
+Checked against the repo on **3 Dec 2026, 7:32 AM WAT**, at commit `2d6ec2c`.
+
+| Result | Count |
+|---|---|
+| Done | 13 |
+| Partly done | 3 |
+| Skipped | 1 |
+| Not started | 28 |
+
+Week 1 is complete. Week 2 is partly complete. Week 3 has just started.
+
+> Drop this file in the root of `KEM-CONSOLATION/colabourer-e2e-tests`. When you push, ask Cursor to check the repo against this file, tick what is done, and review your latest test. Use the exact file and test names shown; they are how progress is matched.
+
+Legend: `[x]` done · `[~]` partly done · `[ ]` not done or not verified
+
+---
+
+## Safety Rules
+
+These tests run against the live site at `https://www.colabourer.com`. There is no known staging URL.
+
+- Use only the test church **ZZ TEST Church (QA - do not use)**, slug `zz-test-church-qa-do-not-use`.
+- Do not use the platform super admin.
+- Do not test on a real church, for example Dominion City Parliamentary.
+- Keep tests read-only unless you mock the write with `page.route()` or use a staging Supabase project.
+- Do not send SMS, spend wallet units, take payments, change billing, or send bulk email.
+- Do not remove desk users or touch the owner row.
+- Prefer read-only checks: open a page, see a heading, or check a disabled button or a validation message.
+- Anything that would create, edit, or delete real data needs `page.route()` (a network mock so nothing is saved) or a staging Supabase project.
+
+---
+
+## Co-Labourer App Map
+
+The staff desk is a Next.js + Supabase app at `https://www.colabourer.com`. There is no members app: members use public pages. The suite runs against this live site. An older internal note recommended a separate Supabase project and not pointing automated tests at production.
+
+**Confirmed routes and facts** (from the Co-Labourer review and upgrade chat, QA through 30 Nov 2026, and the rundown on 1 Dec 2026):
+
+- **Auth:** `/login`, `/signup`, `/forgot-password`. A valid pastor login lands on `/admin`. Sign out asks *Stay* or *Sign out*, then goes to `/login`.
+- **Public church pages** (test church slug): `/c/<slug>`, `/check-in/<slug>` (add `?kiosk=1` for kiosk mode), `/prayer/<slug>`, `/feedback/church/<slug>`.
+- **People:** `/admin/members` and `/admin/members/<id>`, `/admin/first-timers`, `/admin/new-converts`, `/admin/households`, `/admin/discipleship`, `/admin/life-events`, `/admin/follow-up` (Soul Tracker), `/admin/kids`.
+- **Gatherings:** `/admin/schedules`, `/admin/attendance`, `/admin/events`, `/admin/groups`, `/admin/sermons`, `/admin/branches`.
+- **Also confirmed:** `/admin/finance`, `/admin/wallet`, `/admin/billing` (owner only), `/admin/tasks`, `/admin/settings`.
+- **Desk pages to open from the sidebar** rather than guessing the path: Team, Roles, Organisation, SMS, Reports, Pledges, Export, Account.
+- **Desk roles:** Owner / Lead Pastor, Senior Pastor, Admin, Treasurer, Follow Up, Viewer, Children's Teacher, Cell Leader / HOD, Branch Pastor, State / Country Lead.
+- A blocked page shows *"You do not have access to this page…"*. Church members are not desk logins.
+- **Add member** needs first name, last name and a valid Nigerian mobile. A duplicate phone is rejected and nothing is created.
+- **Public check-in** looks up by phone. New guests enter first name, last name, optional email and address, and a service.
+
+---
+
+## Course 1 Skills in This Plan
+
+Basic to intermediate. Every core skill from Artem Bondar's Playwright Course 1 is a small test on a real Co-Labourer page.
+
+| Skill | Where |
+|---|---|
+| `test.describe`, `beforeEach`, and first checks | Week 1 (done) |
+| Locators: `getByRole`, `getByLabel`, `getByTestId`, parent/child, filter | Week 2 |
+| Assertions, including soft assertions | Week 2 |
+| Auto-waiting and timeouts | Week 2 |
+| Inputs, checkbox, dropdown, tooltip, dialog, web table, date picker | Weeks 2 and 3 |
+| Page objects, `PageManager`, helper base class | Week 2 |
+| `faker` and parameterized tests | Week 3 |
+| Fixtures and shared auth (`storageState`) | Week 3 |
+| API mocking with `page.route()`, and the `request` fixture | Week 3 |
+| Env, config, tags, screenshots and trace, visual testing, mobile, CI | Week 3 |
+
+One small test per item. Two short ones on some days is fine. Do not start Course 2 work until Week 3 is done.
+
+---
+
+## Week 1: Plain Specs on Login and Sign-Up
+
+**Goal:** 8 green tests, and you can debug a failure yourself.
+
+- [x] **Valid login lands on `/admin`.**
+  `tests/login.spec.ts` · `test.describe("Login")` · `test("login with valid credentials")` · Day 1
+- [x] **Wrong password with a real email shows an error.**
+  `tests/login.spec.ts` · `test.describe("Login")` · `test("Wrong password shows error")` · Day 1
+- [x] **Unregistered email shows an error.**
+  `tests/login.spec.ts` · `test.describe("Login")` · `test("Unregistered email shows error")` · Day 1
+- [x] **Empty fields keep Sign in disabled.**
+  `tests/login.spec.ts` · `test.describe("Login")` · `test("Empty fields disable button")` · Day 1
+- [x] **Dashboard while logged out redirects to login.**
+  `tests/login.spec.ts` · `test.describe("Login")` · `test("dashboard while logged out redirects to login")` · Day 1
+- [x] **Logout works and back does not reopen the dashboard.**
+  `tests/login.spec.ts` · `test.describe("Login")` · `test("Logout redirects to login")` · Day 1
+- [x] **Group login tests with a shared `beforeEach`.**
+  `tests/login.spec.ts` · `test.describe("Login")` · Day 1
+- [x] **Empty or invalid sign-up fields keep the form from submitting (no DB writes).**
+  `tests/signup.spec.ts` · `test.describe("Signup")` · `test("empty or invalid fields keep the form from submitting")` · Day 1
+- [x] **Links between Sign in and Open an account work (no DB writes).**
+  `tests/signup.spec.ts` · `test.describe("Signup")` · `test("links between Sign in and Open an account work")` · Day 1
+- [ ] ~~Break tests on purpose, read the error and trace, fix them~~ *(skipped)*
+
+---
+
+## Week 2: Page Objects, Locators and UI Components
+
+**Goal:** Page objects, locators, assertions, waiting, and UI components on login and Members. One small test per item.
+
+- [x] **Move login steps into `page-objects/LoginPage.ts`.** Export `class LoginPage`, and use it in `tests/login.spec.ts`. (Days 8 to 9)
+- [x] **Add `page-objects/MembersPage.ts`.** Export `class MembersPage` with an `open()` that goes to `/admin/members`. (Days 10 to 11)
+- [x] **Web table: a logged-in pastor opens `/admin/members`, and a header or a row is visible (read-only).**
+  `tests/members.spec.ts` · `test.describe("Members")` · `test("Members table shows a header or row")` · Days 10 to 11
+- [ ] **Add member with an empty first name, last name or phone stays disabled or shows an error. Do not click save.**
+  `tests/members.spec.ts` · `test.describe("Members")` · `test("Empty add member fields keep save disabled")` · Days 10 to 11
+- [ ] **An invalid phone shows the Nigerian mobile error. Do not submit.**
+  `tests/members.spec.ts` · `test.describe("Members")` · `test("Invalid phone shows Nigerian mobile error")` · Day 12
+- [ ] **A phone already in the test church shows the duplicate message and creates nothing.** If you are not sure it will reject, use `page.route()` or a staging Supabase project.
+  `tests/members.spec.ts` · `test.describe("Members")` · `test("Duplicate phone shows already-used message")` · Day 12
+- [ ] **On Add member, *Can message* is checked by default. Do not save.** If you find a radio, assert it the same way and do not save.
+  `tests/members.spec.ts` · `test.describe("Members")` · `test("Can message is checked by default")` · Day 12
+- [ ] **The login link opens `/forgot-password` and the form is visible. Do not submit.**
+  `tests/login.spec.ts` · `test.describe("Login")` · `test("Forgot password link opens the reset form")` · Day 13
+- [ ] **Open the Stay / Sign out confirm, click Stay, and you are still on `/admin`.**
+  `tests/login.spec.ts` · `test.describe("Login")` · `test("Stay on sign out keeps the dashboard")` · Day 13
+- [ ] **On `/signup`, open Denomination and assert an option is there. Do not submit.**
+  `tests/signup.spec.ts` · `test.describe("Signup")` · `test("Denomination dropdown shows an option")` · Day 13
+- [~] **Add `page-objects/PageManager.ts` (`export class PageManager`) and `page-objects/HelperBase.ts` (`export class HelperBase`), move credentials into `.env`, and add `.env.example`.**
+  *Partly: `.env` is done. `PageManager`, `HelperBase` and `.env.example` are missing.*
+- [ ] **Clean up locators with `getByRole`, `getByLabel` and `getByTestId`, and use a parent/child chain and a filter on Members.**
+  `tests/members.spec.ts` · `test.describe("Members")` · `test("Members row can be found with a parent and filter")` · Day 14
+- [ ] **On `/admin`, use one generic check (such as the URL) and one locator check (`toBeVisible`). Add one `expect.soft`.**
+  `tests/dashboard.spec.ts` · `test.describe("Dashboard")` · `test("Dashboard URL and heading are visible")` · Day 14
+- [ ] **On `/admin/follow-up`, do not use `page.waitForTimeout`. Let `expect` wait for the heading. If you need a longer wait, set a timeout on that `expect` only.**
+  `tests/follow-up.spec.ts` · `test.describe("Follow-up")` · `test("Soul Tracker heading appears without a hard wait")` · Day 14
+
+---
+
+## Week 3: Data, Fixtures, API, Config and CI
+
+**Goal:** Data, fixtures, API mocks, shared login, config and reporting, plus read-only public and desk pages. CI is already passing. Two short tests on some days is fine.
+
+- [ ] **Add a login fixture in `fixtures/test-options.ts`.** Export `const test`. (Days 15 to 16)
+- [ ] **Save a logged-in session with `storageState` in `tests/auth.setup.ts`, and reuse `.auth/user.json` in `playwright.config.ts`** so most desk tests skip the login form. (Days 15 to 16)
+- [ ] **Public church page loads (read-only).**
+  `tests/public.spec.ts` · `test.describe("Public pages")` · `test("Church page loads")` · Day 17
+- [ ] **Public check-in loads, and an empty or invalid phone does not check anyone in. Do not finish a check-in.**
+  `tests/public.spec.ts` · `test.describe("Public pages")` · `test("Check-in with empty or invalid phone does not check in")` · Day 17
+- [ ] **Public prayer loads, and empty fields do not send a request.**
+  `tests/public.spec.ts` · `test.describe("Public pages")` · `test("Prayer with empty fields does not send")` · Day 17
+- [ ] **Read-only desk pages load. Do not add, edit, close or mark anyone present.**
+  `tests/desk-pages.spec.ts` · `test.describe("Desk pages")` · `test("Attendance page lists services")` · `test("Finance page loads")` · `test("Events page loads")` · `test("Groups page loads")`. Soul Tracker is in `tests/follow-up.spec.ts` · `test("Soul Tracker heading appears without a hard wait")`. (Day 18)
+- [ ] **Date picker opens on `/admin/schedules` or `/admin/events`. Do not save.**
+  `tests/schedules.spec.ts` · `test.describe("Schedules")` · `test("Date picker opens on schedules")` · Day 18
+- [ ] **Tooltip or hint on `/admin/schedules`** (QA saw a tip on absence-care groups). If none, skip and tell me.
+  `tests/schedules.spec.ts` · `test.describe("Schedules")` · `test("Absence care group shows a hint")` · Day 18
+- [ ] **A Follow Up or Admin login is denied a blocked page (read-only).** Needs a second login in `.env`.
+  `tests/access.spec.ts` · `test.describe("Access")` · `test("Follow Up is denied finance")` · `test("Admin is denied billing")` · Day 19
+- [ ] **Mock an API with `page.route()` on `/admin/members`: return fake data, then change a real response, and check the page. Nothing real is saved.**
+  `tests/members.spec.ts` · `test.describe("Members")` · `test("Members list shows mocked data")` · `test("Members list shows a modified name")` · Day 19
+- [ ] **`request` fixture: as a non-owner, GET `/api/dashboard/billing` and expect 403. Do not POST.**
+  `tests/api/billing.spec.ts` · `test.describe("Billing API")` · `test("Non-owner billing request returns 403")` · Day 19
+- [ ] **Fill Add member with a generated name and phone, and assert the fields. Do not save.**
+  `tests/members.spec.ts` · `test.describe("Members")` · `test("Add member form accepts generated name and phone")` · Day 20
+- [ ] **Parameterized invalid phones in one describe. Do not submit anything that writes data.**
+  `tests/members.spec.ts` · `test.describe("Invalid member phones")` · `test("Letters only shows Nigerian mobile error")` · `test("Too short number shows Nigerian mobile error")` · `test("Missing leading zero shows Nigerian mobile error")` · Day 20
+- [ ] **Tag `test.describe("Members")` with `@members` in `tests/members.spec.ts`, and `test.describe("Public pages")` with `@public` in `tests/public.spec.ts`.** Run one tag with `--grep`. On `tests/public.spec.ts`, add `test.describe.configure({ mode: "parallel" })`. (Day 20)
+- [~] **Turn on screenshots, video and trace in `playwright.config.ts`, or run once with `--trace on`, then open the HTML report and a trace.** (Day 21)
+  *Partly: `trace: 'on-first-retry'` is set. Screenshots and video are not.*
+- [ ] **Optional: visual check on `/login`. Skip if too flaky on CI.**
+  `tests/login.spec.ts` · `test.describe("Login")` · `test("Login page matches screenshot")` · Day 21, optional
+- [ ] **Add a phone viewport project named `Mobile Chrome` in `playwright.config.ts`.** Run `test("Church page loads")` or `test("login with valid credentials")` in it. (Day 21)
+- [~] **In `playwright.config.ts`, set retries, reporters and projects. Credentials stay in `.env`. Add `.env.example` if that is still missing.** (Day 21)
+  *Partly: retries, reporter and projects are set, and credentials are in `.env`. `.env.example` is still missing.*
+- [ ] **Push to GitHub with GitHub Actions passing and env secrets set.** `.github/workflows/playwright.yml`
+  *Workflow and secrets are wired. Run status not verified from the repo; needs GitHub access.*
+- [x] **Upload the HTML report as a CI artifact.** `.github/workflows/playwright.yml` · Day 1
+- [ ] **Write `README.md`: what is tested, how to run, structure.** (Day 21)
+
+---
+
+## After Week 3
+
+- [ ] Repo review with me
+- [ ] QA CV made and QA roles added to the daily job search
+- [ ] Start Course 2: API testing
+- [ ] Tests that create or change data (add a member, finish a check-in, close a service, add a finance entry) need `page.route()` mocking or a staging Supabase project
+- [ ] Do not run the suite as the platform super admin, and do not point it at a real church such as Dominion City Parliamentary
+
+---
+
+## Working Rules
+
+- One small win a day. No new tutorials until something actually blocks you. Send code at the end of each week.
+- This is Course 1 applied to Co-Labourer, basic to intermediate.
+- Use the exact file and test names shown in this plan.
+- Ticks come from reading the repo, not from assuming a push is complete.
+
+---
+
+## How to Review My Progress (for Cursor)
+
+When I ask you to check my progress, read this file and the repo. Then be blunt.
+
+- Tick an item only when the repo shows the exact file and test name implemented and passing. Do not tick from a promise, a draft, or a partial match on a different name.
+- Keep the existing 8 Week 1 test names unchanged:
+  - `test("login with valid credentials")`
+  - `test("Wrong password shows error")`
+  - `test("Unregistered email shows error")`
+  - `test("Empty fields disable button")`
+  - `test("dashboard while logged out redirects to login")`
+  - `test("Logout redirects to login")`
+  - `test("empty or invalid fields keep the form from submitting")`
+  - `test("links between Sign in and Open an account work")`
+- Every test must assert something.
+- Every expect with a matcher must be awaited.
+- No bare `expect(locator)` without a matcher.
+- Locators are always truthy, so do not write `if (!locator)`.
+- Assertions stay in tests, not in page objects. Page objects find things and do things; the test checks the result.
+- Prefer `getByRole`, `getByLabel`, and `getByTestId` over brittle CSS or `nth()`.
+- Do not use `page.waitForTimeout`. Let `expect` wait, or set a timeout on that `expect` only.
+- No hardcoded credentials. Use `.env`.
+- Keep tests read-only on the live site unless the write is mocked with `page.route()` or run against a staging project.
+- I write tests by hand. Review and explain what is wrong or missing. Do not write the tests for me.

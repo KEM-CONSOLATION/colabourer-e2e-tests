@@ -13,19 +13,19 @@ function requireEnv(name: string): string {
 
 const VALID_EMAIL = () => requireEnv("TEST_USER_EMAIL");
 const VALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD");
-
-test.beforeEach(async ({ page }) => {
-  await page.goto("/login");
-});
+const INVALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD_INVALID");
 
 test.describe("Login", () => {
-
-
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/login");
+  });
 
   test("Wrong password shows error", async ({ page }) => {
     const loginPage = new LoginPage(page);
-    await loginPage.login(VALID_EMAIL(), "password123");
-    await expect(page.getByText("Email or Password is Incorrect")).toBeVisible();
+    await loginPage.login(VALID_EMAIL(), INVALID_PASSWORD());
+    await expect(
+      page.getByText("Email or Password is Incorrect"),
+    ).toBeVisible();
   });
 
   test("login with valid credentials", async ({ page }) => {
@@ -39,7 +39,9 @@ test.describe("Login", () => {
   test("Unregistered email shows error", async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.login("test@test.com", "password123");
-    await expect(page.getByText("Email or Password is Incorrect")).toBeVisible();
+    await expect(
+      page.getByText("Email or Password is Incorrect"),
+    ).toBeVisible();
   });
 
   test("Logout redirects to login", async ({ page }) => {
@@ -75,7 +77,7 @@ test.describe("Login", () => {
     await expect(loginPage.signInButton).toBeDisabled();
 
     await loginPage.passwordInput.fill(VALID_PASSWORD());
-    await expect(loginPage.signInButton).toBeDisabled(); 
+    await expect(loginPage.signInButton).toBeDisabled();
 
     await loginPage.emailInput.fill(VALID_EMAIL());
     await expect(loginPage.signInButton).toBeEnabled();

@@ -23,9 +23,7 @@ test.describe("Dashboard", () => {
 
     await expect(page).toHaveURL(/\/admin/, { timeout: 20_000 });
 
-    const skipTour = page.getByRole("button", { name: "Skip" });
-    await expect(skipTour).toBeVisible();
-    await skipTour.click();
+    await pm.loginPage.dismissTourIfShown();
 
     const churchDesk = page.getByText("Church desk", { exact: true });
     await expect(churchDesk).toBeVisible();

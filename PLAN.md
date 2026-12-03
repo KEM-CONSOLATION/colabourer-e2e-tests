@@ -4,7 +4,7 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 2:00 PM WAT**, at commit `0f2ec4f` (pushed to `origin/main`). The new Members filter test passed locally with 1 worker. I can't see the CI run from here, so the CI item stays unticked.
+Checked against the repo on **3 Dec 2026, 10:30 PM WAT**, at commit `e3f9135` (pushed to `origin/main`). The Members tests now use `PageManager`, and the full chromium suite passed 18 of 18 with 1 worker. I can't see the CI run from here, so the CI item stays unticked.
 
 | Result | Count |
 |---|---|
@@ -13,7 +13,7 @@ Checked against the repo on **3 Dec 2026, 2:00 PM WAT**, at commit `0f2ec4f` (pu
 | Skipped | 2 |
 | Not started | 18 |
 
-**Known issue: the suite is flaky when run in parallel.** In this check, the chromium run passed 14 of 14 with 1 worker (the setting CI uses) and 12 of 14 with the default workers. The two failures were `test("Forgot password link opens the reset form")` and `test("Stay on sign out keeps the dashboard")`. An earlier check at `7651fbc` failed 6 tests in parallel and 1 test with 1 worker. Every failure was a login or navigation problem, not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and page-load races. The `storageState` item in Week 3 is the proper fix.
+**Known issue: the suite is flaky when run in parallel.** In this check, the chromium run passed 14 of 14 with 1 worker (the setting CI uses) and 12 of 14 with the default workers. The two failures were `test("Forgot password link opens the reset form")` and `test("Stay on sign out keeps the dashboard")`. The parallel numbers are from `0f2ec4f`; I have not rerun parallel at `e3f9135`. An earlier check at `7651fbc` failed 6 tests in parallel and 1 test with 1 worker. Every failure was a login or navigation problem, not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and page-load races. The `storageState` item in Week 3 is the proper fix.
 
 Week 1 is complete. Week 2 is partly complete. Week 3 has just started.
 

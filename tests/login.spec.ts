@@ -105,8 +105,7 @@ test.describe("Login", () => {
     await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
     await expect(page).toHaveURL(/\/admin/);
 
-    const skipTour = page.getByRole("button", { name: "Skip" });
-    await skipTour.click();
+    await loginPage.dismissTourIfShown();
 
     await expect(page.getByText("Sign Out")).toBeVisible();
     await page.getByRole("button", { name: "Sign out" }).click();

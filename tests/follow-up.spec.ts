@@ -20,8 +20,7 @@ test.describe("Follow-up", () => {
     const pm = new PageManager(page);
     await pm.loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
 
-    const skipTour = page.getByRole("button", { name: "Skip" });
-    await skipTour.click();
+    await pm.loginPage.dismissTourIfShown();
 
     await page.getByRole("button", { name: "People", exact: true }).click();
     await page

@@ -4,12 +4,12 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 7:32 AM WAT**, at commit `2d6ec2c`.
+Checked against the repo on **3 Dec 2026, 7:56 AM WAT**, at commit `aa990a9` (pushed to `origin/main`).
 
 | Result | Count |
 |---|---|
-| Done | 13 |
-| Partly done | 3 |
+| Done | 15 |
+| Partly done | 1 |
 | Skipped | 1 |
 | Not started | 28 |
 
@@ -125,7 +125,7 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [ ] **On `/signup`, open Denomination and assert an option is there. Do not submit.**
   `tests/signup.spec.ts` · `test.describe("Signup")` · `test("Denomination dropdown shows an option")` · Day 13
 - [~] **Add `page-objects/PageManager.ts` (`export class PageManager`) and `page-objects/HelperBase.ts` (`export class HelperBase`), move credentials into `.env`, and add `.env.example`.**
-  *Partly: `.env` is done. `PageManager`, `HelperBase` and `.env.example` are missing.*
+  *Partly: `HelperBase` is done, and `LoginPage` and `MembersPage` extend it. `.env` and `.env.example` are done. `PageManager` is still missing.*
 - [ ] **Clean up locators with `getByRole`, `getByLabel` and `getByTestId`, and use a parent/child chain and a filter on Members.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Members row can be found with a parent and filter")` · Day 14
 - [ ] **On `/admin`, use one generic check (such as the URL) and one locator check (`toBeVisible`). Add one `expect.soft`.**
@@ -164,15 +164,13 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [ ] **Parameterized invalid phones in one describe. Do not submit anything that writes data.**
   `tests/members.spec.ts` · `test.describe("Invalid member phones")` · `test("Letters only shows Nigerian mobile error")` · `test("Too short number shows Nigerian mobile error")` · `test("Missing leading zero shows Nigerian mobile error")` · Day 20
 - [ ] **Tag `test.describe("Members")` with `@members` in `tests/members.spec.ts`, and `test.describe("Public pages")` with `@public` in `tests/public.spec.ts`.** Run one tag with `--grep`. On `tests/public.spec.ts`, add `test.describe.configure({ mode: "parallel" })`. (Day 20)
-- [~] **Turn on screenshots, video and trace in `playwright.config.ts`, or run once with `--trace on`, then open the HTML report and a trace.** (Day 21)
-  *Partly: `trace: 'on-first-retry'` is set. Screenshots and video are not.*
+- [x] **Turn on screenshots, video and trace in `playwright.config.ts`, or run once with `--trace on`, then open the HTML report and a trace.** (Day 21)
 - [ ] **Optional: visual check on `/login`. Skip if too flaky on CI.**
   `tests/login.spec.ts` · `test.describe("Login")` · `test("Login page matches screenshot")` · Day 21, optional
 - [ ] **Add a phone viewport project named `Mobile Chrome` in `playwright.config.ts`.** Run `test("Church page loads")` or `test("login with valid credentials")` in it. (Day 21)
-- [~] **In `playwright.config.ts`, set retries, reporters and projects. Credentials stay in `.env`. Add `.env.example` if that is still missing.** (Day 21)
-  *Partly: retries, reporter and projects are set, and credentials are in `.env`. `.env.example` is still missing.*
+- [x] **In `playwright.config.ts`, set retries, reporters and projects. Credentials stay in `.env`. Add `.env.example` if that is still missing.** (Day 21)
 - [ ] **Push to GitHub with GitHub Actions passing and env secrets set.** `.github/workflows/playwright.yml`
-  *Workflow and secrets are wired. Run status not verified from the repo; needs GitHub access.*
+  *Pushed to `origin/main` at `aa990a9`. Workflow and secrets are wired. The CI run status is not verified from the repo; it needs GitHub access.*
 - [x] **Upload the HTML report as a CI artifact.** `.github/workflows/playwright.yml` · Day 1
 - [ ] **Write `README.md`: what is tested, how to run, structure.** (Day 21)
 

@@ -137,9 +137,45 @@ test.describe("Members", () => {
     const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
     await expect(addMemberDialog).toBeVisible();
 
-    await expect(addMemberDialog.getByRole('checkbox', { name: 'They agreed to messages' })).toBeChecked();
-  })
+    await expect(
+      addMemberDialog.getByRole("checkbox", {
+        name: "They agreed to messages",
+      }),
+    ).toBeChecked();
+  });
 
+  test("Members row can be found with a parent and filter", async ({
+    page,
+  }) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
 
+    const skipTour = page.getByRole("button", { name: "Skip" });
+    await skipTour.click();
 
+    await page.getByRole("button", { name: "People", exact: true }).click();
+    await page
+      .getByRole("region", { name: "People" })
+      .getByRole("link", { name: "Members", exact: true })
+      .click();
+
+    await expect(page).toHaveURL(/\/admin\/members/);
+    await expect(
+      page.getByRole("heading", { name: "Congregation Everyone on the" }),
+    ).toBeVisible();
+
+    const table = page.getByRole("table");
+    await expect(
+      table.getByRole("columnheader", { name: "Name", exact: true }),
+    ).toBeVisible();
+
+    const row = page.getByRole("row").filter({ hasText: "QA MB Present" });
+    const phoneCell = row.getByRole("cell", {
+      name: "2348000001202",
+      exact: true,
+    });
+
+    await expect(row).toBeVisible();
+    await expect(phoneCell).toBeVisible();
+  });
 });

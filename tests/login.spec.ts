@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { LoginPage } from "../page-objects/LoginPage";
+import { PageManager } from "../page-objects/PageManager";
 
 function requireEnv(name: string): string {
   const value = process.env[name];
@@ -21,8 +22,8 @@ test.describe("Login", () => {
   });
 
   test("Wrong password shows error", async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.login(VALID_EMAIL(), INVALID_PASSWORD());
+    const pm = new PageManager(page);
+    await pm.loginPage.login(VALID_EMAIL(), INVALID_PASSWORD());
     await expect(
       page.getByText("Email or Password is Incorrect"),
     ).toBeVisible();

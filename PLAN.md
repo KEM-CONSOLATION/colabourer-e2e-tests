@@ -4,14 +4,16 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 11:21 AM WAT**, at commit `f4def75` (pushed to `origin/main`). The chromium suite passed 14 of 14 locally.
+Checked against the repo on **3 Dec 2026, 11:48 AM WAT**, at commit `7651fbc` (pushed to `origin/main`).
 
 | Result | Count |
 |---|---|
-| Done | 19 |
-| Partly done | 2 |
+| Done | 20 |
+| Partly done | 1 |
 | Skipped | 1 |
 | Not started | 23 |
+
+**Known issue: the suite is flaky locally.** In this check, the chromium run passed 8 of 14 with 5 workers and 13 of 14 with 1 worker. The earlier run, at `f4def75`, passed 14 of 14. Every failure was a login or navigation problem (landing on `/login`, or the Add member button or Members heading never appearing), not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and the People toggle click races with page load. The Forgot password test passed in both runs.
 
 Week 1 is complete. Week 2 is partly complete. Week 3 has just started.
 
@@ -121,9 +123,9 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **On Add member, *Can message* is checked by default. Do not save.** If you find a radio, assert it the same way and do not save.
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Can message is checked by default")` · Day 12
   *The test asserts the "They agreed to messages" checkbox is checked. It never saves.*
-- [~] **The login link opens `/forgot-password` and the form is visible. Do not submit.**
+- [x] **The login link opens `/forgot-password` and the form is visible. Do not submit.**
   `tests/login.spec.ts` · `test.describe("Login")` · `test("Forgot password link opens the reset form")` · Day 13
-  *Partly: the test passes, but it only checks the heading. It does not assert the URL is `/forgot-password`, and it does not check that a form field is visible.*
+  *The test asserts the heading, the `/forgot-password` URL and the Email field. It never submits.*
 - [x] **Open the Stay / Sign out confirm, click Stay, and you are still on `/admin`.**
   `tests/login.spec.ts` · `test.describe("Login")` · `test("Stay on sign out keeps the dashboard")` · Day 13
 - [ ] **On `/signup`, open Denomination and assert an option is there. Do not submit.**

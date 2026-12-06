@@ -2,6 +2,7 @@ import { test, expect } from "../fixtures/test-options";
 
 test.describe("Follow-up", () => {
   test("Soul Tracker heading appears without a hard wait", async ({
+    loggedInPm,
     page,
   }) => {
     await page.getByRole("button", { name: "People", exact: true }).click();

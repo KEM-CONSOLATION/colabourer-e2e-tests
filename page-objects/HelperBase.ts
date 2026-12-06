@@ -1,10 +1,12 @@
-import { Page } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 
 export class HelperBase {
   protected readonly page: Page;
+   readonly accessDeniedHeading: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.accessDeniedHeading = page.getByRole('heading', { name: /you do not have access/i });
   }
 
   /**

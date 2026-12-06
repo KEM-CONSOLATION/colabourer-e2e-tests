@@ -5,15 +5,11 @@ type MyFixtures = {
   pm: PageManager;
  
   loggedInPm: PageManager;
-  errorMessage: Locator;
 };
 
 export const test = base.extend<MyFixtures>({
   pm: async ({ page }, use) => {
     await use(new PageManager(page));
-  },
-  errorMessage: async ({ page }, use) => {
-    await use(page.getByRole('heading', { name: /you do not have access/i }));
   },
 
   loggedInPm: async ({ page, pm }, use) => {

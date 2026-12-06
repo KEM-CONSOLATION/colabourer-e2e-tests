@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 
+// Signup must start logged out, even though the chromium project loads .auth/user.json.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 test.beforeEach("signup", async ({ page }) => {
   await page.goto("/signup");
 });

@@ -12,6 +12,12 @@ if (existsSync(envPath)) {
 }
 
 /**
+ * Saved session from tests/auth.setup.ts.
+ * Desk projects load this so they start already logged in.
+ */
+const authFile = path.join(__dirname, '.auth/user.json');
+
+/**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
@@ -37,56 +43,39 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
 
-  /* Configure projects for major browsers.
-     CI runs Chromium only (faster); local runs cover all three. */
+  /* setup logs in once. chromium/webkit reuse .auth/user.json. */
   projects: process.env.CI
     ? [
+        { name: 'setup', testMatch: /auth\.setup\.ts/ },
         {
           name: 'chromium',
-          use: { ...devices['Desktop Chrome'] },
+          use: {
+            ...devices['Desktop Chrome'],
+            storageState: authFile,
+          },
+          dependencies: ['setup'],
+          testIgnore: /auth\.setup\.ts/,
         },
       ]
     : [
+        { name: 'setup', testMatch: /auth\.setup\.ts/ },
         {
           name: 'chromium',
-          use: { ...devices['Desktop Chrome'] },
+          use: {
+            ...devices['Desktop Chrome'],
+            storageState: authFile,
+          },
+          dependencies: ['setup'],
+          testIgnore: /auth\.setup\.ts/,
         },
-
-        // {
-        //   name: 'firefox',
-        //   use: { ...devices['Desktop Firefox'] },
-        // },
-
         {
           name: 'webkit',
-          use: { ...devices['Desktop Safari'] },
+          use: {
+            ...devices['Desktop Safari'],
+            storageState: authFile,
+          },
+          dependencies: ['setup'],
+          testIgnore: /auth\.setup\.ts/,
         },
       ],
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });

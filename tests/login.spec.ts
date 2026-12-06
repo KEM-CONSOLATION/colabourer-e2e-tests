@@ -16,6 +16,9 @@ const VALID_EMAIL = () => requireEnv("TEST_USER_EMAIL");
 const VALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD");
 const INVALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD_INVALID");
 
+// Login tests must start logged out, even though the chromium project loads .auth/user.json.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 test.describe("Login", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/login");

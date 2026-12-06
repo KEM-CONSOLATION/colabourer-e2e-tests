@@ -1,31 +1,11 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../fixtures/test-options";
 import { PageManager } from "../page-objects/PageManager";
-
-function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(
-      `Missing ${name}. Add it to .env (local) or GitHub secrets (CI).`,
-    );
-  }
-  return value;
-}
-
-const VALID_EMAIL = () => requireEnv("TEST_USER_EMAIL");
-const VALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD");
-
-test.beforeEach(async ({ page }) => {
-  await page.goto("/login");
-});
 
 test.describe("Members", () => {
   let pm: PageManager;
 
-  test.beforeEach(async ({ page }) => {
-    pm = new PageManager(page);
-    await pm.loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
-    await expect(page).toHaveURL(/\/admin/, { timeout: 20_000 });
-    await pm.membersPage.dismissTourIfShown();
+  test.beforeEach(async ({ loggedInPm }) => {
+    pm = loggedInPm;
     await pm.membersPage.open();
   });
 

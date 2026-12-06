@@ -1,36 +1,17 @@
-import { expect, test } from "@playwright/test";
-import { PageManager } from "../page-objects/PageManager";
-
-function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`Environment variable ${name} is not set`);
-  }
-  return value;
-}
-
-const VALID_EMAIL = () => requireEnv("TEST_USER_EMAIL");
-const VALID_PASSWORD = () => requireEnv("TEST_USER_PASSWORD");
+import { test, expect } from "../fixtures/test-options";
 
 test.describe("Dashboard", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/login");
-  });
-
-  test("Dashboard URL and heading are visible", async ({ page }) => {
-    const pm = new PageManager(page);
-    await pm.loginPage.login(VALID_EMAIL(), VALID_PASSWORD());
-
-    await expect(page).toHaveURL(/\/admin/, { timeout: 20_000 });
-
-    await pm.loginPage.dismissTourIfShown();
+  // loggedInPm opens /admin using the saved session from auth.setup.ts.
+  test("Dashboard URL and heading are visible", async ({ loggedInPm, page }) => {
+    await expect(page).toHaveURL(/\/admin/);
 
     const churchDesk = page.getByText("Church desk", { exact: true });
     await expect(churchDesk).toBeVisible();
 
     await expect.soft(page.getByText("Sign Out")).toBeVisible();
 
-    await expect(page.getByRole('heading', { name: 'ZZ TEST Church (QA - do not' })).toBeVisible();
-
+    await expect(
+      page.getByRole("heading", { name: "ZZ TEST Church (QA - do not" }),
+    ).toBeVisible();
   });
 });

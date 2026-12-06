@@ -4,18 +4,18 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **3 Dec 2026, 10:30 PM WAT**, at commit `e3f9135` (pushed to `origin/main`). The Members tests now use `PageManager`, and the full chromium suite passed 18 of 18 with 1 worker. I can't see the CI run from here, so the CI item stays unticked.
+Checked against the repo on **6 Dec 2026, 6:20 AM WAT**, local work for Days 15 to 16 (not pushed yet). Login fixture and `storageState` are in place. Chromium passed 19 of 19 with 1 worker (1 setup + 18 tests). I can't see the CI run from here, so the CI item stays unticked.
 
 | Result | Count |
 |---|---|
-| Done | 25 |
+| Done | 27 |
 | Partly done | 0 |
 | Skipped | 2 |
-| Not started | 18 |
+| Not started | 16 |
 
-**Known issue: the suite is flaky when run in parallel.** In this check, the chromium run passed 14 of 14 with 1 worker (the setting CI uses) and 12 of 14 with the default workers. The two failures were `test("Forgot password link opens the reset form")` and `test("Stay on sign out keeps the dashboard")`. The parallel numbers are from `0f2ec4f`; I have not rerun parallel at `e3f9135`. An earlier check at `7651fbc` failed 6 tests in parallel and 1 test with 1 worker. Every failure was a login or navigation problem, not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and page-load races. The `storageState` item in Week 3 is the proper fix.
+**Known issue: the suite is flaky when run in parallel.** In this check, the chromium run passed 14 of 14 with 1 worker (the setting CI uses) and 12 of 14 with the default workers. The two failures were `test("Forgot password link opens the reset form")` and `test("Stay on sign out keeps the dashboard")`. The parallel numbers are from `0f2ec4f`; I have not rerun parallel at `c30c9c3`. An earlier check at `7651fbc` failed 6 tests in parallel and 1 test with 1 worker. Every failure was a login or navigation problem, not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and page-load races. The `storageState` item in Week 3 is the proper fix.
 
-Week 1 is complete. Week 2 is partly complete. Week 3 has just started.
+Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 has just started.
 
 > Drop this file in the root of `KEM-CONSOLATION/colabourer-e2e-tests`. When you push, ask Cursor to check the repo against this file, tick what is done, and review your latest test. Use the exact file and test names shown; they are how progress is matched.
 
@@ -149,8 +149,10 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 
 **Goal:** Data, fixtures, API mocks, shared login, config and reporting, plus read-only public and desk pages. CI is already passing. Two short tests on some days is fine.
 
-- [ ] **Add a login fixture in `fixtures/test-options.ts`.** Export `const test`. (Days 15 to 16)
-- [ ] **Save a logged-in session with `storageState` in `tests/auth.setup.ts`, and reuse `.auth/user.json` in `playwright.config.ts`** so most desk tests skip the login form. (Days 15 to 16)
+- [x] **Add a login fixture in `fixtures/test-options.ts`.** Export `const test`. (Days 15 to 16)
+  *Exports `pm` and `loggedInPm`. Desk specs import `test` from this file.*
+- [x] **Save a logged-in session with `storageState` in `tests/auth.setup.ts`, and reuse `.auth/user.json` in `playwright.config.ts`** so most desk tests skip the login form. (Days 15 to 16)
+  *`setup` project writes `.auth/user.json`. Chromium/webkit load it. Login and signup clear storage with `test.use({ storageState: { cookies: [], origins: [] } })`.*
 - [ ] **Public church page loads (read-only).**
   `tests/public.spec.ts` · `test.describe("Public pages")` · `test("Church page loads")` · Day 17
 - [ ] **Public check-in loads, and an empty or invalid phone does not check anyone in. Do not finish a check-in.**

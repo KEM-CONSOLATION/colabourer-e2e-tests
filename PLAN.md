@@ -4,14 +4,14 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **6 Dec 2026, 10:40 AM WAT**, local Day 18 wrap-up. Desk pages, Soul Tracker, and absence-care hint pass with 1 worker. Date picker is skipped (no picker on schedules/events). I can't see the CI run from here without `gh auth login`, so the CI item stays unticked.
+Checked against the repo on **6 Dec 2026, 2:26 PM WAT**, local Day 19 access tests. Both access tests pass with 1 worker. Date picker is skipped. I can't see the CI run from here without `gh auth login`, so the CI item stays unticked.
 
 | Result | Count |
 |---|---|
-| Done | 32 |
+| Done | 33 |
 | Partly done | 0 |
 | Skipped | 3 |
-| Not started | 10 |
+| Not started | 9 |
 
 **Known issue: the suite was flaky when run in parallel before `storageState`.** Earlier checks failed login/navigation races when tests shared one account and signed out mid-run. `storageState` is now in place; parallel still needs a fresh check if you turn workers back up.
 
@@ -169,8 +169,9 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **Tooltip or hint on `/admin/schedules`** (QA saw a tip on absence-care groups). If none, skip and tell me.
   `tests/schedules.spec.ts` · `test.describe("Schedules")` · `test("Absence care group shows a hint")` · Day 18
   *Asserts the absence-care tip control is visible. Hovering it reveals a `role="tooltip"` with the full hint text.*
-- [ ] **A Follow Up or Admin login is denied a blocked page (read-only).** Needs a second login in `.env`.
+- [x] **A Follow Up or Admin login is denied a blocked page (read-only).** Needs a second login in `.env`.
   `tests/access.spec.ts` · `test.describe("Access")` · `test("Follow Up is denied finance")` · `test("Admin is denied billing")` · Day 19
+  *Clears `storageState`, logs in as Follow Up / Admin, opens finance / billing, asserts the access-denied heading. Add the new env vars to `.env.example`, GitHub secrets, and `playwright.yml` for CI.*
 - [ ] **Mock an API with `page.route()` on `/admin/members`: return fake data, then change a real response, and check the page. Nothing real is saved.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Members list shows mocked data")` · `test("Members list shows a modified name")` · Day 19
 - [ ] **`request` fixture: as a non-owner, GET `/api/dashboard/billing` and expect 403. Do not POST.**

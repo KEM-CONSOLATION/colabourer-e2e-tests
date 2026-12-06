@@ -23,6 +23,8 @@ jobs:
         TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
         TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
         TEST_USER_PASSWORD_INVALID: ${{ secrets.TEST_USER_PASSWORD_INVALID }}
+        TEST_FOLLOWUP_EMAIL: ${{ secrets.TEST_FOLLOWUP_EMAIL }}
+        TEST_FOLLOWUP_PASSWORD: ${{ secrets.TEST_FOLLOWUP_PASSWORD }}
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:

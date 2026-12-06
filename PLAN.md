@@ -4,14 +4,14 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **6 Dec 2026, 6:20 AM WAT**, local work for Days 15 to 16 (not pushed yet). Login fixture and `storageState` are in place. Chromium passed 19 of 19 with 1 worker (1 setup + 18 tests). I can't see the CI run from here, so the CI item stays unticked.
+Checked against the repo on **6 Dec 2026, 7:37 AM WAT**, local work through Day 17 (not all pushed). Fixture, `storageState`, and public pages are in place. Public suite passed 4 of 4 on chromium with 1 worker. I can't see the CI run from here, so the CI item stays unticked.
 
 | Result | Count |
 |---|---|
-| Done | 27 |
+| Done | 30 |
 | Partly done | 0 |
 | Skipped | 2 |
-| Not started | 16 |
+| Not started | 13 |
 
 **Known issue: the suite is flaky when run in parallel.** In this check, the chromium run passed 14 of 14 with 1 worker (the setting CI uses) and 12 of 14 with the default workers. The two failures were `test("Forgot password link opens the reset form")` and `test("Stay on sign out keeps the dashboard")`. The parallel numbers are from `0f2ec4f`; I have not rerun parallel at `c30c9c3`. An earlier check at `7651fbc` failed 6 tests in parallel and 1 test with 1 worker. Every failure was a login or navigation problem, not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and page-load races. The `storageState` item in Week 3 is the proper fix.
 
@@ -153,12 +153,14 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
   *Exports `pm` and `loggedInPm`. Desk specs import `test` from this file.*
 - [x] **Save a logged-in session with `storageState` in `tests/auth.setup.ts`, and reuse `.auth/user.json` in `playwright.config.ts`** so most desk tests skip the login form. (Days 15 to 16)
   *`setup` project writes `.auth/user.json`. Chromium/webkit load it. Login and signup clear storage with `test.use({ storageState: { cookies: [], origins: [] } })`.*
-- [ ] **Public church page loads (read-only).**
+- [x] **Public church page loads (read-only).**
   `tests/public.spec.ts` · `test.describe("Public pages")` · `test("Church page loads")` · Day 17
-- [ ] **Public check-in loads, and an empty or invalid phone does not check anyone in. Do not finish a check-in.**
+- [x] **Public check-in loads, and an empty or invalid phone does not check anyone in. Do not finish a check-in.**
   `tests/public.spec.ts` · `test.describe("Public pages")` · `test("Check-in with empty or invalid phone does not check in")` · Day 17
-- [ ] **Public prayer loads, and empty fields do not send a request.**
+  *Empty keeps Continue disabled; invalid phone shows the Nigerian mobile error and does not finish check-in.*
+- [x] **Public prayer loads, and empty fields do not send a request.**
   `tests/public.spec.ts` · `test.describe("Public pages")` · `test("Prayer with empty fields does not send")` · Day 17
+  *Empty submit shows name, phone and prayer validation errors. Nothing is sent.*
 - [ ] **Read-only desk pages load. Do not add, edit, close or mark anyone present.**
   `tests/desk-pages.spec.ts` · `test.describe("Desk pages")` · `test("Attendance page lists services")` · `test("Finance page loads")` · `test("Events page loads")` · `test("Groups page loads")`. Soul Tracker is in `tests/follow-up.spec.ts` · `test("Soul Tracker heading appears without a hard wait")`. (Day 18)
 - [ ] **Date picker opens on `/admin/schedules` or `/admin/events`. Do not save.**

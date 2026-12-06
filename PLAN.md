@@ -4,18 +4,18 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **6 Dec 2026, 7:37 AM WAT**, local work through Day 17 (not all pushed). Fixture, `storageState`, and public pages are in place. Public suite passed 4 of 4 on chromium with 1 worker. I can't see the CI run from here, so the CI item stays unticked.
+Checked against the repo on **6 Dec 2026, 10:40 AM WAT**, local Day 18 wrap-up. Desk pages, Soul Tracker, and absence-care hint pass with 1 worker. Date picker is skipped (no picker on schedules/events). I can't see the CI run from here without `gh auth login`, so the CI item stays unticked.
 
 | Result | Count |
 |---|---|
-| Done | 30 |
+| Done | 32 |
 | Partly done | 0 |
-| Skipped | 2 |
-| Not started | 13 |
+| Skipped | 3 |
+| Not started | 10 |
 
-**Known issue: the suite is flaky when run in parallel.** In this check, the chromium run passed 14 of 14 with 1 worker (the setting CI uses) and 12 of 14 with the default workers. The two failures were `test("Forgot password link opens the reset form")` and `test("Stay on sign out keeps the dashboard")`. The parallel numbers are from `0f2ec4f`; I have not rerun parallel at `c30c9c3`. An earlier check at `7651fbc` failed 6 tests in parallel and 1 test with 1 worker. Every failure was a login or navigation problem, not a wrong assertion. Likely causes: all tests share one account, so a sign-out in one test can end the others' sessions; and page-load races. The `storageState` item in Week 3 is the proper fix.
+**Known issue: the suite was flaky when run in parallel before `storageState`.** Earlier checks failed login/navigation races when tests shared one account and signed out mid-run. `storageState` is now in place; parallel still needs a fresh check if you turn workers back up.
 
-Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 has just started.
+Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 is in progress through Day 18.
 
 > Drop this file in the root of `KEM-CONSOLATION/colabourer-e2e-tests`. When you push, ask Cursor to check the repo against this file, tick what is done, and review your latest test. Use the exact file and test names shown; they are how progress is matched.
 
@@ -161,12 +161,14 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **Public prayer loads, and empty fields do not send a request.**
   `tests/public.spec.ts` · `test.describe("Public pages")` · `test("Prayer with empty fields does not send")` · Day 17
   *Empty submit shows name, phone and prayer validation errors. Nothing is sent.*
-- [ ] **Read-only desk pages load. Do not add, edit, close or mark anyone present.**
+- [x] **Read-only desk pages load. Do not add, edit, close or mark anyone present.**
   `tests/desk-pages.spec.ts` · `test.describe("Desk pages")` · `test("Attendance page lists services")` · `test("Finance page loads")` · `test("Events page loads")` · `test("Groups page loads")`. Soul Tracker is in `tests/follow-up.spec.ts` · `test("Soul Tracker heading appears without a hard wait")`. (Day 18)
-- [ ] **Date picker opens on `/admin/schedules` or `/admin/events`. Do not save.**
-  `tests/schedules.spec.ts` · `test.describe("Schedules")` · `test("Date picker opens on schedules")` · Day 18
-- [ ] **Tooltip or hint on `/admin/schedules`** (QA saw a tip on absence-care groups). If none, skip and tell me.
+  *All four desk pages assert a heading. Soul Tracker uses `loggedInPm` again and passes.*
+- [ ] ~~**Date picker opens on `/admin/schedules` or `/admin/events`. Do not save.**~~ *(skipped — no date picker on either page; Skip dates is a checkbox list, not a picker)*
+  ~~`tests/schedules.spec.ts` · `test.describe("Schedules")` · `test("Date picker opens on schedules")` · Day 18~~
+- [x] **Tooltip or hint on `/admin/schedules`** (QA saw a tip on absence-care groups). If none, skip and tell me.
   `tests/schedules.spec.ts` · `test.describe("Schedules")` · `test("Absence care group shows a hint")` · Day 18
+  *Asserts the absence-care tip control is visible. Hovering it reveals a `role="tooltip"` with the full hint text.*
 - [ ] **A Follow Up or Admin login is denied a blocked page (read-only).** Needs a second login in `.env`.
   `tests/access.spec.ts` · `test.describe("Access")` · `test("Follow Up is denied finance")` · `test("Admin is denied billing")` · Day 19
 - [ ] **Mock an API with `page.route()` on `/admin/members`: return fake data, then change a real response, and check the page. Nothing real is saved.**

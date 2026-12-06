@@ -20,7 +20,7 @@ const ADMIN_EMAIL = () => requireEnv("TEST_ADMIN_EMAIL");
 const ADMIN_PASSWORD = () => requireEnv("TEST_ADMIN_PASSWORD");
 
 test.describe("Access", () => {
-  test("Follow Up is denied finance", async ({ pm, page }) => {
+  test("Follow Up is denied finance", async ({ pm, page, errorMessage }) => {
     await pm.loginPage.goto();
     await pm.loginPage.login(FOLLOWUP_EMAIL(), FOLLOWUP_PASSWORD());
     await expect(page).toHaveURL(/\/admin/, { timeout: 20_000 });
@@ -28,11 +28,11 @@ test.describe("Access", () => {
 
     await page.goto("/admin/finance");
     await expect(
-      page.getByRole("heading", { name: "You do not have access to" }),
+        errorMessage
     ).toBeVisible();
   });
 
-  test("Admin is denied billing", async ({ pm, page }) => {
+  test("Admin is denied billing", async ({ pm, page, errorMessage }) => {
     await pm.loginPage.goto();
     await pm.loginPage.login(ADMIN_EMAIL(), ADMIN_PASSWORD());
     await expect(page).toHaveURL(/\/admin/, { timeout: 20_000 });
@@ -40,7 +40,7 @@ test.describe("Access", () => {
 
     await page.goto("/admin/billing");
     await expect(
-      page.getByRole('heading', { name: 'You do not have access to' })
+      errorMessage
     ).toBeVisible();
   });
 });

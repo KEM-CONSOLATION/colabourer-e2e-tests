@@ -4,18 +4,18 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **6 Dec 2026, 2:26 PM WAT**, local Day 19 access tests. Both access tests pass with 1 worker. Date picker is skipped. I can't see the CI run from here without `gh auth login`, so the CI item stays unticked.
+Checked against the repo on **6 Dec 2026, 2:39 PM WAT**, at commit `c8f8c8a` (pushed to `origin/main`). Access tests are in the suite. GitHub Actions run [#43](https://github.com/KEM-CONSOLATION/colabourer-e2e-tests/actions/runs/47655927946) completed **success**. Date picker remains skipped.
 
 | Result | Count |
 |---|---|
-| Done | 33 |
+| Done | 34 |
 | Partly done | 0 |
 | Skipped | 3 |
-| Not started | 9 |
+| Not started | 8 |
 
 **Known issue: the suite was flaky when run in parallel before `storageState`.** Earlier checks failed login/navigation races when tests shared one account and signed out mid-run. `storageState` is now in place; parallel still needs a fresh check if you turn workers back up.
 
-Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 is in progress through Day 18.
+Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 is in progress through Day 19 access.
 
 > Drop this file in the root of `KEM-CONSOLATION/colabourer-e2e-tests`. When you push, ask Cursor to check the repo against this file, tick what is done, and review your latest test. Use the exact file and test names shown; they are how progress is matched.
 
@@ -186,8 +186,8 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
   `tests/login.spec.ts` · `test.describe("Login")` · `test("Login page matches screenshot")` · Day 21, optional
 - [ ] **Add a phone viewport project named `Mobile Chrome` in `playwright.config.ts`.** Run `test("Church page loads")` or `test("login with valid credentials")` in it. (Day 21)
 - [x] **In `playwright.config.ts`, set retries, reporters and projects. Credentials stay in `.env`. Add `.env.example` if that is still missing.** (Day 21)
-- [ ] **Push to GitHub with GitHub Actions passing and env secrets set.** `.github/workflows/playwright.yml`
-  *Pushed to `origin/main` at `aa990a9`. Workflow and secrets are wired. The CI run status is not verified from the repo; it needs GitHub access.*
+- [x] **Push to GitHub with GitHub Actions passing and env secrets set.** `.github/workflows/playwright.yml`
+  *`origin/main` at `c8f8c8a`. Workflow includes Follow Up and Admin secrets. Actions run #43 succeeded.*
 - [x] **Upload the HTML report as a CI artifact.** `.github/workflows/playwright.yml` · Day 1
 - [ ] **Write `README.md`: what is tested, how to run, structure.** (Day 21)
 

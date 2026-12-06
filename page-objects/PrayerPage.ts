@@ -23,10 +23,10 @@ export class PrayerPage extends HelperBase {
       name: "Send prayer request",
     });
 
-    this.nameErrorMessage = page.getByText("Enter your name (at least 2");
-    this.phoneErrorMessage = page.getByText("Enter a valid phone number so");
+    this.nameErrorMessage = page.getByText(/enter your name \(at least 2/i);
+    this.phoneErrorMessage = page.getByText(/enter a valid phone number so/i);
     this.descriptionErrorMessage = page.getByText(
-      "Write your prayer request (at",
+      /write your prayer request \(at/i,
     );
   }
 

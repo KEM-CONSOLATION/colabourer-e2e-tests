@@ -8,16 +8,27 @@ test.describe("Public pages", () => {
     await expect(pm.homePage.churchHeading).toBeVisible();
   });
 
-  test("Check-in with empty or invalid phone does not check in", async ({ pm }) => {
+  test("Check-in with empty or invalid phone does not check in", async ({
+    pm,
+  }) => {
     await pm.checkInPage.open();
     await expect(pm.checkInPage.submitButton).toBeDisabled();
-    await pm.checkInPage.phoneInput.fill('1234567890');
+    await pm.checkInPage.phoneInput.fill("1234567890");
     await expect(pm.checkInPage.submitButton).toBeEnabled();
     await pm.checkInPage.submitButton.click();
     await expect(pm.checkInPage.phoneErrorMessage).toBeVisible();
   });
 
-  test("Prayer with empty fields does not send", async ({ pm }) => {
+  test("Prayer with empty fields does not send", async ({ pm, page }) => {
+    let posted = false;
+    await page.route("**/*", async (route) => {
+      if (route.request().method() === "POST") {
+        posted = true;
+        return route.fulfill({ status: 200, body: "{}" });
+      }
+      return route.continue();
+    });
+
     await pm.prayerPage.open();
     await expect(pm.prayerPage.header).toBeVisible();
     await pm.prayerPage.submitButton.click();
@@ -25,5 +36,7 @@ test.describe("Public pages", () => {
     await expect(pm.prayerPage.phoneErrorMessage).toBeVisible();
     await expect(pm.prayerPage.nameErrorMessage).toBeVisible();
     await expect(pm.prayerPage.descriptionErrorMessage).toBeVisible();
+
+    expect(posted).toBe(false);
   });
 });

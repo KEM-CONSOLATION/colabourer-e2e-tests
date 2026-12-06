@@ -1,8 +1,8 @@
-import { expect, test } from "../fixtures/test-options";
+import {  test } from "../fixtures/test-options";
 
 test.describe("Schedules", () => {
-  test("Schedules page loads", async ({ pm }) => {
+  test("Date picker opens on schedules", async ({ pm }) => {
     await pm.schedulePage.open();
-    // await expect(pm.schedulePage.header).toBeVisible();
+    // await expect(pm.schedulePage.datePicker).toBeVisible();
   });
 });

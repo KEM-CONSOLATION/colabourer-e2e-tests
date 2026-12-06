@@ -6,10 +6,9 @@ test.describe("Desk pages", () => {
     await expect(pm.deskPage.header).toBeVisible();
   });
 
-  test("Follow-up page lists services", async ({ pm }) => {
+  test("Finance page loads", async ({ pm }) => {
     await pm.financePage.open();
     await expect(pm.financePage.header).toBeVisible();
-    expect(pm.financePage.url).toBe(pm.financePage.url);
   });
   test("Events page loads", async ({ pm }) => {
     await pm.eventsPage.open();

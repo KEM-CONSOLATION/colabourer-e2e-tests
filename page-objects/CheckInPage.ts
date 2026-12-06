@@ -4,10 +4,12 @@ import { HelperBase } from "./HelperBase";
 export class CheckInPage extends HelperBase {
   readonly phoneInput: Locator;
   readonly submitButton: Locator;
+  readonly phoneErrorMessage: Locator; 
   constructor(page: Page) {
     super(page);
     this.phoneInput = page.getByRole('textbox', { name: 'Your phone number' })
     this.submitButton = page.getByRole('button', { name: 'Continue' })
+    this.phoneErrorMessage = page.getByText('Enter a valid Nigerian mobile')
 
   }
 

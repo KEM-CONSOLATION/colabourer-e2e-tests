@@ -1,12 +1,12 @@
-import { defineConfig, devices } from '@playwright/test';
-import { existsSync } from 'fs';
-import path from 'path';
+import { defineConfig, devices } from "@playwright/test";
+import { existsSync } from "fs";
+import path from "path";
 
 /**
  * Read environment variables from a local .env file (not committed).
  * In CI, the same variables are injected from GitHub secrets instead.
  */
-const envPath = path.resolve(__dirname, '.env');
+const envPath = path.resolve(__dirname, ".env");
 if (existsSync(envPath)) {
   process.loadEnvFile(envPath);
 }
@@ -15,13 +15,13 @@ if (existsSync(envPath)) {
  * Saved session from tests/auth.setup.ts.
  * Desk projects load this so they start already logged in.
  */
-const authFile = path.join(__dirname, '.auth/user.json');
+const authFile = path.join(__dirname, ".auth/user.json");
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: './tests',
+  testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -31,50 +31,59 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: "html",
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://colabourer.com',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    baseURL: "https://colabourer.com",
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: "on-first-retry",
   },
 
   /* setup logs in once. chromium/webkit reuse .auth/user.json. */
   projects: process.env.CI
     ? [
-        { name: 'setup', testMatch: /auth\.setup\.ts/ },
+        { name: "setup", testMatch: /auth\.setup\.ts/ },
         {
-          name: 'chromium',
+          name: "Mobile Chrome",
           use: {
-            ...devices['Desktop Chrome'],
+            ...devices["Pixel 5"], 
+            storageState: authFile, 
+          },
+          dependencies: ["setup"],
+          testIgnore: /auth\.setup\.ts/,
+        },
+        {
+          name: "chromium",
+          use: {
+            ...devices["Desktop Chrome"],
             storageState: authFile,
           },
-          dependencies: ['setup'],
+          dependencies: ["setup"],
           testIgnore: /auth\.setup\.ts/,
         },
       ]
     : [
-        { name: 'setup', testMatch: /auth\.setup\.ts/ },
+        { name: "setup", testMatch: /auth\.setup\.ts/ },
         {
-          name: 'chromium',
+          name: "chromium",
           use: {
-            ...devices['Desktop Chrome'],
+            ...devices["Desktop Chrome"],
             storageState: authFile,
           },
-          dependencies: ['setup'],
+          dependencies: ["setup"],
           testIgnore: /auth\.setup\.ts/,
         },
         {
-          name: 'webkit',
+          name: "webkit",
           use: {
-            ...devices['Desktop Safari'],
+            ...devices["Desktop Safari"],
             storageState: authFile,
           },
-          dependencies: ['setup'],
+          dependencies: ["setup"],
           testIgnore: /auth\.setup\.ts/,
         },
       ],

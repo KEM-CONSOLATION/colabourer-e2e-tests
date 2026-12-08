@@ -25,15 +25,8 @@ test.describe("Members @members", () => {
   });
 
   test("Empty add member fields keep save disabled", async ({ page }) => {
-    const addMemberButton = page.getByRole("button", {
-      name: "Add member",
-      exact: true,
-    });
-    await expect(addMemberButton).toBeVisible();
-    await addMemberButton.click();
-
-    const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
-    await expect(addMemberDialog).toBeVisible();
+    const addMemberDialog = await pm.membersPage.openAddMember();
+    await expect(addMemberDialog).toBeVisible(); 
 
     await addMemberDialog.getByRole("textbox", { name: "Email" }).click();
 
@@ -49,36 +42,17 @@ test.describe("Members @members", () => {
   });
 
   test("Invalid phone shows Nigerian mobile error", async ({ page }) => {
-    const addMemberButton = page.getByRole("button", {
-      name: "Add member",
-      exact: true,
-    });
-    await expect(addMemberButton).toBeVisible();
-    await addMemberButton.click();
-
-    const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
+    const addMemberDialog = await pm.membersPage.openAddMember();
     await expect(addMemberDialog).toBeVisible();
 
     await addMemberDialog
       .getByRole("textbox", { name: "Phone" })
       .fill("222474772828");
-    await expect(
-      page.getByText(
-        "Enter a valid Nigerian mobile (e.g. 0803 123 4567 or +234 803 123 4567)",
-        { exact: true },
-      ),
-    ).toBeVisible();
+    await expect(pm.membersPage.phoneErrorMessage).toBeVisible();
   });
 
   test("Can message is checked by default", async ({ page }) => {
-    const addMemberButton = page.getByRole("button", {
-      name: "Add member",
-      exact: true,
-    });
-    await expect(addMemberButton).toBeVisible();
-    await addMemberButton.click();
-
-    const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
+    const addMemberDialog = await pm.membersPage.openAddMember();
     await expect(addMemberDialog).toBeVisible();
 
     await expect(
@@ -140,7 +114,7 @@ test.describe("Members @members", () => {
       });
     });
     await page
-      .getByRole("textbox", { name: "Search name or phone" })
+      pm.membersPage.searchInput
       .fill("Zebra");
 
     await expect(
@@ -166,8 +140,7 @@ test.describe("Members @members", () => {
       });
     });
 
-    await page
-      .getByRole("textbox", { name: "Search name or phone" })
+    await pm.membersPage.searchInput
       .fill("QA");
 
     await expect(
@@ -181,14 +154,7 @@ test.describe("Members @members", () => {
     const firstName = faker.person.firstName();
     const lastName = faker.person.lastName();
     const phone = `0803${faker.string.numeric(7)}`;
-    const addMemberButton = page.getByRole("button", {
-      name: "Add member",
-      exact: true,
-    });
-    await expect(addMemberButton).toBeVisible();
-    await addMemberButton.click();
-
-    const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
+    const addMemberDialog = await pm.membersPage.openAddMember();
     await expect(addMemberDialog).toBeVisible();
 
     await addMemberDialog
@@ -230,23 +196,16 @@ test.describe("Invalid member phones", () => {
     },
     {
       title: "Missing leading zero shows Nigerian mobile error",
-      phone: "80312345670", 
+      phone: "80312345670",
     },
   ] as const;
   for (const { title, phone } of cases) {
     test(title, async ({ page }) => {
-      const addMemberButton = page.getByRole("button", {
-        name: "Add member",
-        exact: true,
-      });
-      await expect(addMemberButton).toBeVisible();
-      await addMemberButton.click();
-
-      const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
+      const addMemberDialog = await pm.membersPage.openAddMember();
       await expect(addMemberDialog).toBeVisible();
 
       await addMemberDialog.getByRole("textbox", { name: "Phone" }).fill(phone);
-      await expect(page.getByText("Enter a valid Nigerian mobile (e.g. 0803 123 4567 or +234 803 123 4567)", { exact: true })).toBeVisible();
+      await expect(pm.membersPage.phoneErrorMessage).toBeVisible();
     });
   }
 });

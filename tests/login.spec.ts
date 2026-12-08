@@ -24,6 +24,10 @@ test.describe("Login", () => {
     await page.goto("/login");
   });
 
+  test("Login page matches screenshot", async ({ page }) => {
+    await expect(page).toHaveScreenshot("login.png");
+  });
+
   test("Wrong password shows error", async ({ page }) => {
     const pm = new PageManager(page);
     await pm.loginPage.login(VALID_EMAIL(), INVALID_PASSWORD());

@@ -4,18 +4,18 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **8 Dec 2026, 12:50 PM WAT**, at commit `4103243` (pushed to `origin/main`). Billing API, Members mocks, and check-in closed-state handling are in. GitHub Actions run [#48](https://github.com/KEM-CONSOLATION/colabourer-e2e-tests/actions/runs/48053172777) completed **success**. Date picker remains skipped.
+Checked against the repo on **8 Dec 2026, 1:43 PM WAT**, at commit `f31af48` (pushed to `origin/main`). Day 20 items are in. GitHub Actions run [#51](https://github.com/KEM-CONSOLATION/colabourer-e2e-tests/actions) on `f31af48` succeeded. Date picker remains skipped.
 
 | Result | Count |
 |---|---|
-| Done | 36 |
+| Done | 39 |
 | Partly done | 0 |
 | Skipped | 3 |
-| Not started | 6 |
+| Not started | 3 |
 
 **Known issue: the suite was flaky when run in parallel before `storageState`.** Earlier checks failed login/navigation races when tests shared one account and signed out mid-run. `storageState` is now in place; parallel still needs a fresh check if you turn workers back up. Check-in also depends on whether a live service is open; the test now handles the closed message.
 
-Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 Day 19 is complete; Day 20 is next.
+Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 Day 20 is complete; Day 21 leftovers are next (Mobile Chrome, README; visual check optional).
 
 > Drop this file in the root of `KEM-CONSOLATION/colabourer-e2e-tests`. When you push, ask Cursor to check the repo against this file, tick what is done, and review your latest test. Use the exact file and test names shown; they are how progress is matched.
 
@@ -178,18 +178,21 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **`request` fixture: as a non-owner, GET `/api/dashboard/billing` and expect 403. Do not POST.**
   `tests/api/billing.spec.ts` · `test.describe("Billing API")` · `test("Non-owner billing request returns 403")` · Day 19
   *Logs in as Admin, `page.request.get("/api/dashboard/billing")`, expects 403. No POST.*
-- [ ] **Fill Add member with a generated name and phone, and assert the fields. Do not save.**
+- [x] **Fill Add member with a generated name and phone, and assert the fields. Do not save.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Add member form accepts generated name and phone")` · Day 20
-- [ ] **Parameterized invalid phones in one describe. Do not submit anything that writes data.**
+  *Uses `@faker-js/faker` for first/last/phone; asserts `toHaveValue`; does not save.*
+- [x] **Parameterized invalid phones in one describe. Do not submit anything that writes data.**
   `tests/members.spec.ts` · `test.describe("Invalid member phones")` · `test("Letters only shows Nigerian mobile error")` · `test("Too short number shows Nigerian mobile error")` · `test("Missing leading zero shows Nigerian mobile error")` · Day 20
-- [ ] **Tag `test.describe("Members")` with `@members` in `tests/members.spec.ts`, and `test.describe("Public pages")` with `@public` in `tests/public.spec.ts`.** Run one tag with `--grep`. On `tests/public.spec.ts`, add `test.describe.configure({ mode: "parallel" })`. (Day 20)
+  *Data table + `for` loop; each case asserts the Nigerian mobile error; no save.*
+- [x] **Tag `test.describe("Members")` with `@members` in `tests/members.spec.ts`, and `test.describe("Public pages")` with `@public` in `tests/public.spec.ts`.** Run one tag with `--grep`. On `tests/public.spec.ts`, add `test.describe.configure({ mode: "parallel" })`. (Day 20)
+  *Describes are `Members @members` and `Public pages @public`. Public pages use `test.describe.configure({ mode: "parallel" })`.*
 - [x] **Turn on screenshots, video and trace in `playwright.config.ts`, or run once with `--trace on`, then open the HTML report and a trace.** (Day 21)
 - [ ] **Optional: visual check on `/login`. Skip if too flaky on CI.**
   `tests/login.spec.ts` · `test.describe("Login")` · `test("Login page matches screenshot")` · Day 21, optional
 - [ ] **Add a phone viewport project named `Mobile Chrome` in `playwright.config.ts`.** Run `test("Church page loads")` or `test("login with valid credentials")` in it. (Day 21)
 - [x] **In `playwright.config.ts`, set retries, reporters and projects. Credentials stay in `.env`. Add `.env.example` if that is still missing.** (Day 21)
 - [x] **Push to GitHub with GitHub Actions passing and env secrets set.** `.github/workflows/playwright.yml`
-  *`origin/main` at `4103243`. Follow Up and Admin secrets wired. Actions run #48 succeeded (after check-in closed-state fix).*
+  *`origin/main` at `f31af48`. Follow Up and Admin secrets wired. Actions run #51 succeeded.*
 - [x] **Upload the HTML report as a CI artifact.** `.github/workflows/playwright.yml` · Day 1
 - [ ] **Write `README.md`: what is tested, how to run, structure.** (Day 21)
 

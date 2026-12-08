@@ -18,11 +18,10 @@ test.describe("Public pages @public", () => {
     const continueButton = pm.checkInPage.submitButton;
 
     await expect(closed.or(continueButton)).toBeVisible();
-
-    if (await closed.isVisible()) {
-      await expect(closed).toBeVisible();
-      return; 
-    }
+    test.skip(
+      await closed.isVisible(),
+      "No service is open for check-in",
+    );
 
     await expect(continueButton).toBeDisabled();
     await pm.checkInPage.phoneInput.fill("1234567890");

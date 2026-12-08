@@ -99,4 +99,80 @@ test.describe("Members", () => {
     await expect(row).toBeVisible();
     await expect(phoneCell).toBeVisible();
   });
+
+  test("Members list shows mocked data", async ({ page }) => {
+    await page.route("**/api/dashboard/members**", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          members: [
+            {
+              id: "fake-1",
+              firstName: "Mocked",
+              lastName: "Zebra",
+              phone: "2348000999999",
+              email: null,
+              gender: "MALE",
+              status: "ACTIVE",
+              pipeline: "ACTIVE_MEMBER",
+              demographic: "ADULT",
+              whatsappValid: true,
+              messagingConsent: true,
+              bornAgain: false,
+              waterBaptized: false,
+              foundationGraduate: false,
+              workforce: false,
+              attendanceCount: 0,
+              consecutiveAbsences: 0,
+              birthday: null,
+              notes: null,
+              photoUpdatedAt: null,
+              branch: { id: "b1", name: "Main branch" },
+            },
+          ],
+          page: 1,
+          pageSize: 25,
+          total: 1,
+          pageCount: 1,
+        }),
+      });
+    });
+    await page
+      .getByRole("textbox", { name: "Search name or phone" })
+      .fill("Zebra");
+
+    await expect(
+      pm.membersPage.membersTable
+        .getByRole("row")
+        .filter({ hasText: "Mocked Zebra" }),
+    ).toBeVisible();
+  });
+
+  test("Members list shows a modified name", async ({ page }) => {
+    await page.route("**/api/dashboard/members**", async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+
+      if (json.members?.length) {
+        json.members[0].firstName = "Modified";
+        json.members[0].lastName = "Nameqa";
+      }
+
+      await route.fulfill({
+        response,
+        json,
+      });
+    });
+
+    await page
+      .getByRole("textbox", { name: "Search name or phone" })
+      .fill("QA");
+
+    await expect(
+      pm.membersPage.membersTable
+        .getByRole("row")
+        .filter({ hasText: "Modified Nameqa" }),
+    ).toBeVisible();
+  });
 });

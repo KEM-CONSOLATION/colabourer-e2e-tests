@@ -4,14 +4,14 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **6 Dec 2026, 2:39 PM WAT**, at commit `c8f8c8a` (pushed to `origin/main`). Access tests are in the suite. GitHub Actions run [#43](https://github.com/KEM-CONSOLATION/colabourer-e2e-tests/actions/runs/47655927946) completed **success**. Date picker remains skipped.
+Checked against the repo on **8 Dec 2026, 12:16 PM WAT**, local Members `page.route()` mocks. Both mock tests pass with 1 worker. Date picker remains skipped. CI item was verified earlier at `c8f8c8a`.
 
 | Result | Count |
 |---|---|
-| Done | 34 |
+| Done | 35 |
 | Partly done | 0 |
 | Skipped | 3 |
-| Not started | 8 |
+| Not started | 7 |
 
 **Known issue: the suite was flaky when run in parallel before `storageState`.** Earlier checks failed login/navigation races when tests shared one account and signed out mid-run. `storageState` is now in place; parallel still needs a fresh check if you turn workers back up.
 
@@ -172,8 +172,9 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **A Follow Up or Admin login is denied a blocked page (read-only).** Needs a second login in `.env`.
   `tests/access.spec.ts` · `test.describe("Access")` · `test("Follow Up is denied finance")` · `test("Admin is denied billing")` · Day 19
   *Clears `storageState`, logs in as Follow Up / Admin, opens finance / billing, asserts the access-denied heading. Add the new env vars to `.env.example`, GitHub secrets, and `playwright.yml` for CI.*
-- [ ] **Mock an API with `page.route()` on `/admin/members`: return fake data, then change a real response, and check the page. Nothing real is saved.**
+- [x] **Mock an API with `page.route()` on `/admin/members`: return fake data, then change a real response, and check the page. Nothing real is saved.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Members list shows mocked data")` · `test("Members list shows a modified name")` · Day 19
+  *Full fulfill shows `Mocked Zebra`. `route.fetch()` + rewrite shows `Modified Nameqa` after searching `QA`. Search triggers the client API.*
 - [ ] **`request` fixture: as a non-owner, GET `/api/dashboard/billing` and expect 403. Do not POST.**
   `tests/api/billing.spec.ts` · `test.describe("Billing API")` · `test("Non-owner billing request returns 403")` · Day 19
 - [ ] **Fill Add member with a generated name and phone, and assert the fields. Do not save.**

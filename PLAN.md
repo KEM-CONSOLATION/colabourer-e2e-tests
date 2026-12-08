@@ -203,8 +203,10 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 
 ## After Week 3
 
-- [ ] Repo review with me
-- [ ] QA CV made and QA roles added to the daily job search
+- [x] Repo review with me
+  *Repo review done with Grok bot.*
+- [x] QA CV made and QA roles added to the daily job search
+  *QA CV made.*
 - [ ] Start Course 2: API testing
 - [ ] Tests that create or change data (add a member, finish a check-in, close a service, add a finance entry) need `page.route()` mocking or a staging Supabase project
 - [ ] Do not run the suite as the platform super admin, and do not point it at a real church such as Dominion City Parliamentary

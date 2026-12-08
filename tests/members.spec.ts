@@ -2,7 +2,7 @@ import { test, expect } from "../fixtures/test-options";
 import { PageManager } from "../page-objects/PageManager";
 import { faker } from "@faker-js/faker";
 
-test.describe("Members", () => {
+test.describe("Members @members", () => {
   let pm: PageManager;
 
   test.beforeEach(async ({ loggedInPm }) => {

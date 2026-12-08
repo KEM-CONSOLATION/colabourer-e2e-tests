@@ -11,7 +11,7 @@ export class CheckInPage extends HelperBase {
     this.phoneInput = page.getByRole('textbox', { name: 'Your phone number' })
     this.submitButton = page.getByRole('button', { name: 'Continue' })
     this.phoneErrorMessage = page.getByText('Enter a valid Nigerian mobile')
-    this.closedMessage = page.getByText('No service is open for check-')
+    this.closedMessage = page.getByText("No service is open for check-in")
 
   }
 

@@ -4,18 +4,18 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **8 Dec 2026, 12:16 PM WAT**, local Members `page.route()` mocks. Both mock tests pass with 1 worker. Date picker remains skipped. CI item was verified earlier at `c8f8c8a`.
+Checked against the repo on **8 Dec 2026, 12:50 PM WAT**, at commit `4103243` (pushed to `origin/main`). Billing API, Members mocks, and check-in closed-state handling are in. GitHub Actions run [#48](https://github.com/KEM-CONSOLATION/colabourer-e2e-tests/actions/runs/48053172777) completed **success**. Date picker remains skipped.
 
 | Result | Count |
 |---|---|
-| Done | 35 |
+| Done | 36 |
 | Partly done | 0 |
 | Skipped | 3 |
-| Not started | 7 |
+| Not started | 6 |
 
-**Known issue: the suite was flaky when run in parallel before `storageState`.** Earlier checks failed login/navigation races when tests shared one account and signed out mid-run. `storageState` is now in place; parallel still needs a fresh check if you turn workers back up.
+**Known issue: the suite was flaky when run in parallel before `storageState`.** Earlier checks failed login/navigation races when tests shared one account and signed out mid-run. `storageState` is now in place; parallel still needs a fresh check if you turn workers back up. Check-in also depends on whether a live service is open; the test now handles the closed message.
 
-Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 is in progress through Day 19 access.
+Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 Day 19 is complete; Day 20 is next.
 
 > Drop this file in the root of `KEM-CONSOLATION/colabourer-e2e-tests`. When you push, ask Cursor to check the repo against this file, tick what is done, and review your latest test. Use the exact file and test names shown; they are how progress is matched.
 
@@ -175,8 +175,9 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **Mock an API with `page.route()` on `/admin/members`: return fake data, then change a real response, and check the page. Nothing real is saved.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Members list shows mocked data")` · `test("Members list shows a modified name")` · Day 19
   *Full fulfill shows `Mocked Zebra`. `route.fetch()` + rewrite shows `Modified Nameqa` after searching `QA`. Search triggers the client API.*
-- [ ] **`request` fixture: as a non-owner, GET `/api/dashboard/billing` and expect 403. Do not POST.**
+- [x] **`request` fixture: as a non-owner, GET `/api/dashboard/billing` and expect 403. Do not POST.**
   `tests/api/billing.spec.ts` · `test.describe("Billing API")` · `test("Non-owner billing request returns 403")` · Day 19
+  *Logs in as Admin, `page.request.get("/api/dashboard/billing")`, expects 403. No POST.*
 - [ ] **Fill Add member with a generated name and phone, and assert the fields. Do not save.**
   `tests/members.spec.ts` · `test.describe("Members")` · `test("Add member form accepts generated name and phone")` · Day 20
 - [ ] **Parameterized invalid phones in one describe. Do not submit anything that writes data.**
@@ -188,7 +189,7 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [ ] **Add a phone viewport project named `Mobile Chrome` in `playwright.config.ts`.** Run `test("Church page loads")` or `test("login with valid credentials")` in it. (Day 21)
 - [x] **In `playwright.config.ts`, set retries, reporters and projects. Credentials stay in `.env`. Add `.env.example` if that is still missing.** (Day 21)
 - [x] **Push to GitHub with GitHub Actions passing and env secrets set.** `.github/workflows/playwright.yml`
-  *`origin/main` at `c8f8c8a`. Workflow includes Follow Up and Admin secrets. Actions run #43 succeeded.*
+  *`origin/main` at `4103243`. Follow Up and Admin secrets wired. Actions run #48 succeeded (after check-in closed-state fix).*
 - [x] **Upload the HTML report as a CI artifact.** `.github/workflows/playwright.yml` · Day 1
 - [ ] **Write `README.md`: what is tested, how to run, structure.** (Day 21)
 

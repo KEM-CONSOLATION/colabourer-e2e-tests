@@ -1,5 +1,6 @@
 import { test, expect } from "../fixtures/test-options";
 import { PageManager } from "../page-objects/PageManager";
+import { faker } from "@faker-js/faker";
 
 test.describe("Members", () => {
   let pm: PageManager;
@@ -174,5 +175,38 @@ test.describe("Members", () => {
         .getByRole("row")
         .filter({ hasText: "Modified Nameqa" }),
     ).toBeVisible();
+  });
+
+  test("Add member form accepts generated name and phone", async ({ page }) => {
+    const firstName = faker.person.firstName();
+    const lastName = faker.person.lastName();
+    const phone = `0803${faker.string.numeric(7)}`;
+    const addMemberButton = page.getByRole("button", {
+      name: "Add member",
+      exact: true,
+    });
+    await expect(addMemberButton).toBeVisible();
+    await addMemberButton.click();
+
+    const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
+    await expect(addMemberDialog).toBeVisible();
+
+    await addMemberDialog
+      .getByRole("textbox", { name: "First name" })
+      .fill(firstName);
+    await addMemberDialog
+      .getByRole("textbox", { name: "Last name" })
+      .fill(lastName);
+    await addMemberDialog.getByRole("textbox", { name: "Phone" }).fill(phone);
+
+    await expect(
+      addMemberDialog.getByRole("textbox", { name: "First name" }),
+    ).toHaveValue(firstName);
+    await expect(
+      addMemberDialog.getByRole("textbox", { name: "Last name" }),
+    ).toHaveValue(lastName);
+    await expect(
+      addMemberDialog.getByRole("textbox", { name: "Phone" }),
+    ).toHaveValue(phone);
   });
 });

@@ -4,18 +4,18 @@ Build a basic-to-intermediate Playwright suite on Co-Labourer in `colabourer-e2e
 
 ## Status
 
-Checked against the repo on **8 Dec 2026, 1:43 PM WAT**, at commit `f31af48` (pushed to `origin/main`). Day 20 items are in. GitHub Actions run [#51](https://github.com/KEM-CONSOLATION/colabourer-e2e-tests/actions) on `f31af48` succeeded. Date picker remains skipped.
+Checked against the repo on **8 Dec 2026, 2:38 PM WAT**, local `README.md` added (push when ready). Week 3 course items are complete aside from skipped plan lines. Date picker remains skipped. Last verified green CI was run [#53](https://github.com/KEM-CONSOLATION/colabourer-e2e-tests/actions) on `2b2cdf7`.
 
 | Result | Count |
 |---|---|
-| Done | 39 |
+| Done | 42 |
 | Partly done | 0 |
 | Skipped | 3 |
-| Not started | 3 |
+| Not started | 0 |
 
-**Known issue: the suite was flaky when run in parallel before `storageState`.** Earlier checks failed login/navigation races when tests shared one account and signed out mid-run. `storageState` is now in place; parallel still needs a fresh check if you turn workers back up. Check-in also depends on whether a live service is open; the test now handles the closed message.
+**Known issue: the suite was flaky when run in parallel before `storageState`.** Earlier checks failed login/navigation races when tests shared one account and signed out mid-run. `storageState` is now in place; parallel still needs a fresh check if you turn workers back up. Check-in also depends on whether a live service is open; the test skips when closed.
 
-Week 1 is complete. Week 2 is complete apart from the skipped duplicate-phone test. Week 3 Day 20 is complete; Day 21 leftovers are next (Mobile Chrome, README; visual check optional).
+Week 1–3 course plan items are complete (aside from skipped items). After Week 3: repo review, CV, Course 2.
 
 > Drop this file in the root of `KEM-CONSOLATION/colabourer-e2e-tests`. When you push, ask Cursor to check the repo against this file, tick what is done, and review your latest test. Use the exact file and test names shown; they are how progress is matched.
 
@@ -187,14 +187,17 @@ One small test per item. Two short ones on some days is fine. Do not start Cours
 - [x] **Tag `test.describe("Members")` with `@members` in `tests/members.spec.ts`, and `test.describe("Public pages")` with `@public` in `tests/public.spec.ts`.** Run one tag with `--grep`. On `tests/public.spec.ts`, add `test.describe.configure({ mode: "parallel" })`. (Day 20)
   *Describes are `Members @members` and `Public pages @public`. Public pages use `test.describe.configure({ mode: "parallel" })`.*
 - [x] **Turn on screenshots, video and trace in `playwright.config.ts`, or run once with `--trace on`, then open the HTML report and a trace.** (Day 21)
-- [ ] **Optional: visual check on `/login`. Skip if too flaky on CI.**
+- [x] **Optional: visual check on `/login`. Skip if too flaky on CI.**
   `tests/login.spec.ts` · `test.describe("Login")` · `test("Login page matches screenshot")` · Day 21, optional
-- [ ] **Add a phone viewport project named `Mobile Chrome` in `playwright.config.ts`.** Run `test("Church page loads")` or `test("login with valid credentials")` in it. (Day 21)
+  *Uses `toHaveScreenshot("login.png")`. Skipped on CI (`Baseline is Mac-only`).*
+- [x] **Add a phone viewport project named `Mobile Chrome` in `playwright.config.ts`.** Run `test("Church page loads")` or `test("login with valid credentials")` in it. (Day 21)
+  *Project `Mobile Chrome` uses Pixel 5, `testMatch` public.spec + `grep` Church page loads only.*
 - [x] **In `playwright.config.ts`, set retries, reporters and projects. Credentials stay in `.env`. Add `.env.example` if that is still missing.** (Day 21)
 - [x] **Push to GitHub with GitHub Actions passing and env secrets set.** `.github/workflows/playwright.yml`
-  *`origin/main` at `f31af48`. Follow Up and Admin secrets wired. Actions run #51 succeeded.*
+  *`origin/main` at `2b2cdf7`. Follow Up and Admin secrets wired. Actions run #53 succeeded.*
 - [x] **Upload the HTML report as a CI artifact.** `.github/workflows/playwright.yml` · Day 1
-- [ ] **Write `README.md`: what is tested, how to run, structure.** (Day 21)
+- [x] **Write `README.md`: what is tested, how to run, structure.** (Day 21)
+  *Covers coverage table, setup, run commands, tags/Mobile Chrome, structure, CI, and safety.*
 
 ---
 

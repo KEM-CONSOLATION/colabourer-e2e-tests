@@ -113,9 +113,7 @@ test.describe("Members @members", () => {
         }),
       });
     });
-    await page
-      pm.membersPage.searchInput
-      .fill("Zebra");
+    await pm.membersPage.searchInput.fill("Zebra");
 
     await expect(
       pm.membersPage.membersTable
@@ -140,8 +138,7 @@ test.describe("Members @members", () => {
       });
     });
 
-    await pm.membersPage.searchInput
-      .fill("QA");
+    await pm.membersPage.searchInput.fill("QA");
 
     await expect(
       pm.membersPage.membersTable

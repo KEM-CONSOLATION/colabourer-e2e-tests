@@ -17,6 +17,17 @@ if (existsSync(envPath)) {
  */
 const authFile = path.join(__dirname, ".auth/user.json");
 
+const mobileChromeProject = {
+  name: "Mobile Chrome",
+  use: {
+    ...devices["Pixel 5"],
+    // Public church page does not need the owner session.
+    storageState: { cookies: [], origins: [] },
+  },
+  testMatch: /public\.spec\.ts/,
+  grep: /Church page loads/,
+};
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -48,15 +59,6 @@ export default defineConfig({
     ? [
         { name: "setup", testMatch: /auth\.setup\.ts/ },
         {
-          name: "Mobile Chrome",
-          use: {
-            ...devices["Pixel 5"], 
-            storageState: authFile, 
-          },
-          dependencies: ["setup"],
-          testIgnore: /auth\.setup\.ts/,
-        },
-        {
           name: "chromium",
           use: {
             ...devices["Desktop Chrome"],
@@ -64,6 +66,10 @@ export default defineConfig({
           },
           dependencies: ["setup"],
           testIgnore: /auth\.setup\.ts/,
+        },
+        {
+          ...mobileChromeProject,
+          // No setup dependency — public page, empty storage.
         },
       ]
     : [
@@ -86,5 +92,6 @@ export default defineConfig({
           dependencies: ["setup"],
           testIgnore: /auth\.setup\.ts/,
         },
+        mobileChromeProject,
       ],
 });

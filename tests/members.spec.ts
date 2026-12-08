@@ -210,3 +210,43 @@ test.describe("Members", () => {
     ).toHaveValue(phone);
   });
 });
+
+test.describe("Invalid member phones", () => {
+  let pm: PageManager;
+
+  test.beforeEach(async ({ loggedInPm }) => {
+    pm = loggedInPm;
+    await pm.membersPage.open();
+  });
+
+  const cases = [
+    {
+      title: "Letters only shows Nigerian mobile error",
+      phone: "abcdefghij",
+    },
+    {
+      title: "Too short number shows Nigerian mobile error",
+      phone: "0803",
+    },
+    {
+      title: "Missing leading zero shows Nigerian mobile error",
+      phone: "80312345670", 
+    },
+  ] as const;
+  for (const { title, phone } of cases) {
+    test(title, async ({ page }) => {
+      const addMemberButton = page.getByRole("button", {
+        name: "Add member",
+        exact: true,
+      });
+      await expect(addMemberButton).toBeVisible();
+      await addMemberButton.click();
+
+      const addMemberDialog = page.getByRole("dialog", { name: "Add member" });
+      await expect(addMemberDialog).toBeVisible();
+
+      await addMemberDialog.getByRole("textbox", { name: "Phone" }).fill(phone);
+      await expect(page.getByText("Enter a valid Nigerian mobile (e.g. 0803 123 4567 or +234 803 123 4567)", { exact: true })).toBeVisible();
+    });
+  }
+});

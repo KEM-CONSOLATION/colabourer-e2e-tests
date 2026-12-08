@@ -1,5 +1,7 @@
 # Co-Labourer E2E Tests
 
+![Playwright Tests](https://github.com/KEM-CONSOLATION/colabourer-e2e-tests/actions/workflows/playwright.yml/badge.svg)
+
 Playwright end-to-end suite for [Co-Labourer](https://www.colabourer.com), aimed at the QA test church **ZZ TEST Church (QA - do not use)**.
 
 Tests are mostly **read-only** against the live site. Writes are either avoided or mocked with `page.route()` so nothing real is saved.
@@ -25,7 +27,7 @@ Tests are mostly **read-only** against the live site. Writes are either avoided 
 
 ```bash
 npm ci
-npx playwright install chromium
+npx playwright install chromium webkit
 cp .env.example .env
 # Fill in the secrets in .env
 ```

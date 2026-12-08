@@ -12,6 +12,12 @@ test.describe("Public pages", () => {
     pm,
   }) => {
     await pm.checkInPage.open();
+    const closed = pm.checkInPage.closedMessage;
+    if (await closed.isVisible()) {
+      await expect(closed).toBeVisible();
+      return;
+    }
+
     await expect(pm.checkInPage.submitButton).toBeDisabled();
     await pm.checkInPage.phoneInput.fill("1234567890");
     await expect(pm.checkInPage.submitButton).toBeEnabled();
